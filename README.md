@@ -5,7 +5,7 @@
 Built for the **Sarvam Year-End Hackathon — Track 6: Call Family More**
 ("Build something that keeps people close to family and friends").
 
-🔗 Live demo: _add your GitHub Pages link here after deploying_
+🔗 Live demo: https://vishalyanamala27.github.io/mana-family-ai/
 🎥 Demo video: _add link here_
 
 ---
