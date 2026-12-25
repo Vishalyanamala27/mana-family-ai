@@ -16,13 +16,13 @@
     en: {
       tagline: "Call family more, with love", settings: "Settings",
       heroTitle: "A small call can make their whole day.",
-      heroBody: "Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in 10 Indian languages — powered by 7 Sarvam products: 105B, Saaras, Bulbul, Mayura, Dictate, Document AI and Voice Agents.",
+      heroBody: "Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in 10 Indian languages — powered by 11 Sarvam products: 105B, Token Factory, Prism, Saaras, Bulbul, Mayura, Dictate, Document AI, Content Studio, Voice Agents and Cowork.",
       addMember: "Add family member", tryAi: "Try the AI studio",
       statDue: "due for a call", statStreak: "day streak", statWeek: "calls this week", statMembers: "family members",
       familyTitle: "Your family circle", resetDemo: "Reset demo data",
       emptyState: "No family members yet. Add your first loved one to begin.",
       aiTitle: "AI studio",
-      aiNote: "Works in demo mode without a key. Add your Sarvam API key in Settings for live use of all 7 Sarvam products.",
+      aiNote: "Works in demo mode without a key. Add your Sarvam API key in Settings for live use of all 11 Sarvam products.",
       starterTitle: "Conversation starter", forWhom: "For whom?", language: "Language", tone: "Tone",
       generate: "Generate starter", copy: "Copy", listen: "Listen",
       voiceTitle: "Voice note → text", record: "Record", uploadAudio: "Upload audio", transcribe: "Transcribe with Saaras",
@@ -35,7 +35,7 @@
       privacyNote: "Your family list and API key stay in this browser's localStorage. Nothing is uploaded except the text/audio you send to Sarvam APIs.",
       name: "Name", relation: "Relation", phone: "Phone (with country code)", callEvery: "Call every (days)",
       notes: "Notes (favourite topics, health, festivals…)", cancel: "Cancel", save: "Save",
-      keyHelp: "Paste your Sarvam API key to enable all 7 live Sarvam products. It is stored only in this browser (localStorage) and sent only to api.sarvam.ai.",
+      keyHelp: "Paste your Sarvam API key to enable all 11 live Sarvam products. It is stored only in this browser (localStorage) and sent only to Sarvam APIs.",
       saveKey: "Save key", clearKey: "Remove key", close: "Close",
       call: "Call", whatsapp: "WhatsApp", markCalled: "Mark called", starter: "Starter", edit: "Edit", del: "Delete",
       dueNow: "Due now", neverCalled: "Not called yet", calledToday: "Called today",
@@ -625,6 +625,73 @@
       btn.disabled = false;
       btn.textContent = "Place reminder call";
     }
+  });
+
+  /* ---------------- Prism / Token Factory / Content Studio / Cowork ---------------- */
+  $("prismBtn").addEventListener("click", async function () {
+    var btn = this; btn.disabled = true; btn.textContent = "…";
+    try {
+      var r = await S.prismWhoFirst(members);
+      var conf = r.confidence != null ? " · confidence " + Math.round(r.confidence * 100) + "%" : "";
+      var urg = r.urgency != null ? " · urgency " + Number(r.urgency).toFixed(1) + "/5" : "";
+      var today = r.callToday != null ? " · call today: " + Math.round(r.callToday * 100) + "% yes" : "";
+      $("prismOut").innerHTML = sourceTag(r) + "☎ Call <strong>" + esc(r.choice) +
+        "</strong> first" + esc(conf + urg + today);
+    } finally { btn.disabled = false; btn.textContent = "Decide with Prism"; }
+  });
+
+  var currentPlan = "";
+  $("factoryBtn").addEventListener("click", async function () {
+    var btn = this; btn.disabled = true; btn.textContent = "…";
+    try {
+      var r = await S.tokenFactoryPlan(members);
+      currentPlan = r.text;
+      $("factoryOut").innerHTML = sourceTag(r) + esc(r.text);
+    } finally { btn.disabled = false; btn.textContent = "Plan my week"; }
+  });
+  $("copyFactory").addEventListener("click", function () { copyText(currentPlan); });
+
+  var dubBlob = null;
+  $("dubFile").addEventListener("change", function () {
+    if (this.files && this.files[0]) {
+      dubBlob = this.files[0];
+      $("dubStatus").textContent = dubBlob.name + " ✓";
+      $("dubBtn").disabled = false;
+    }
+  });
+  $("dubBtn").addEventListener("click", async function () {
+    if (!dubBlob) return;
+    if (S.hasKey() && !$("dubConfirm").checked) {
+      $("dubOut").textContent = "Tick the credits confirmation first — dubbing is billed per minute.";
+      return;
+    }
+    var btn = this; btn.disabled = true; btn.textContent = "Dubbing…";
+    try {
+      var r = await S.dubFamilyMedia(dubBlob, $("dubFrom").value, $("dubTo").value,
+        function (msg) { $("dubStatus").textContent = msg; });
+      var links = (r.exports || []).map(function (e) {
+        return '<br><a href="' + esc(e.url) + '" target="_blank" rel="noopener">⬇ ' +
+          esc(e.language) + " " + esc(e.format) + "</a>";
+      }).join("");
+      $("dubOut").innerHTML = sourceTag(r) + esc(r.text) + links;
+      $("dubStatus").textContent = "Done ✓";
+    } catch (err) {
+      $("dubStatus").textContent = String(err.message || err);
+    } finally { btn.disabled = false; btn.textContent = "Dub with Content Studio"; }
+  });
+
+  $("coworkBlueprint").addEventListener("click", function () {
+    var bp = S.coworkBlueprint();
+    $("coworkOut").innerHTML = "<pre>" + esc(JSON.stringify(bp, null, 2)) + "</pre>";
+    copyText(JSON.stringify(bp, null, 2));
+  });
+  $("coworkBtn").addEventListener("click", async function () {
+    var btn = this; btn.disabled = true; btn.textContent = "Asking…";
+    try {
+      var r = await S.askCowork($("coworkAgent").value.trim(),
+        $("coworkMsg").value.trim() || "Who should I call today?", members);
+      $("coworkOut").innerHTML = sourceTag(r) + esc(r.text);
+    } finally { btn.disabled = false; btn.textContent = "Ask Cowork"; }
   });
 
   /* ---------------- settings / API key ---------------- */

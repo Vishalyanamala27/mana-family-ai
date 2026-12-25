@@ -29,8 +29,11 @@ Ammamma. The guilt is real, but so is the friction: *who* is overdue,
   **Saaras** transcribes voice notes, **Dictate** cleans them into
   ready-to-send messages, **Bulbul** speaks messages aloud (handy for
   elders who prefer listening), **Mayura** translates between family
-  languages, **Document AI** reads scanned family letters, and
-  **Voice Agents** can place a consented reminder check-in call.
+  languages, **Document AI** reads scanned family letters,
+  **Voice Agents** can place a consented reminder check-in call,
+  **Sarvam Prism** decides who to call first, **Token Factory** (Gemma 4)
+  plans the week, **Content Studio** dubs family videos into other
+  languages, and a **Cowork** agent plans with you.
 
 ## Features
 
@@ -45,13 +48,15 @@ Ammamma. The guilt is real, but so is the friction: *who* is overdue,
   Marathi, Bengali, Gujarati, Punjabi, Odia (+ English); interface in
   English / తెలుగు / हिन्दी
 - 🌐 Mayura translation, ✨ Dictate clean-up, 📄 Document AI letter scan,
-  📞 Voice Agents consented reminder call
+  📞 Voice Agents consented reminder call, 🧭 Prism who-first decision,
+  🗓 Token Factory weekly plan, 🎬 Content Studio family-video dubbing,
+  🤝 Cowork family-planner agent
 - 🧪 Demo seed data + clearly labelled demo fallbacks — the whole app works
   with no API key; live Sarvam features switch on when you add your key
 - 📱 Responsive, accessible (labels, focus states, aria-live, keyboard Esc),
   zero build step, zero dependencies
 
-## Sarvam products used (7)
+## Sarvam products used (11)
 
 | Product | Model | Endpoint | Used for |
 |---|---|---|---|
@@ -62,10 +67,14 @@ Ammamma. The guilt is real, but so is the friction: *who* is overdue,
 | **Dictate** | `dictate-v1`, `mode: codemix`, family-name vocabulary | `POST https://api.sarvam.ai/v2/dictate` (multipart) | Cleaning a spoken voice note into a ready-to-send WhatsApp message |
 | **Document AI** | `sarvam-vision-v1` | `POST https://api.sarvam.ai/doc-ai/v1/job/parse` + status/results polling | Scanning a family letter/note (photo/PDF) into readable text |
 | **Voice Agents** | Instant outbound call | `POST https://apps.sarvam.ai/api/outbounds/v1/orgs/{org}/workspaces/{ws}/outbounds` (`X-API-Key`) | Consented reminder/check-in call when you cannot call yourself; blueprint export + payload preview, explicit consent + confirm required |
+| **Token Factory** | `gemma4` (fast open-weight) | `POST https://api.sarvam.ai/v2/chat/completions` | Gentle day-by-day weekly family call plan |
+| **Sarvam Prism** | `sarvam-prism` | `POST https://api.sarvam.ai/v2/systemone` (Decisions API) | Who to call first today (choice + urgency score + call-today probability) |
+| **Content Studio** | Dubbing API | `POST https://api.sarvam.ai/dubbing/jobs` → signed upload → `/start` → live/export status | Dub a family video/audio into another Indian language in the speaker's own voice, with subtitles; cost confirmed before credits are used |
+| **Cowork** | Managed Agents | `POST https://chat.sarvamclaw.sarvam.ai/v1/conversations` + `/v1/responses` (`Authorization: Bearer`, `X-Panja-Origin: managed_agents`) | Ask your Cowork “Mana Family Planner” agent who to call; blueprint export included |
 
 Auth uses the `api-subscription-key` header. The key is entered by the user
 in **Settings** and stored **only in that browser's `localStorage`** — it is
-never hardcoded, never committed, and only sent to `api.sarvam.ai`.
+never hardcoded, never committed, and only sent to Sarvam hosts (`api.sarvam.ai`, `apps.sarvam.ai`, `chat.sarvamclaw.sarvam.ai`).
 
 **Graceful degradation:** with no key (or if an API call fails), every AI
 feature falls back to a local demo behaviour and the UI labels it
@@ -80,8 +89,9 @@ index.html   Page structure (hero, family grid, AI studio, modals)
 styles.css   Warm, responsive, accessible styling — no framework
 logic.js     Pure logic: phone/links, due status, streaks, validation,
              localized fallback starters (unit-tested, DOM-free)
-sarvam.js    7 Sarvam product clients (105B, Saaras, Bulbul, Mayura,
-             Dictate, Document AI, Voice Agents) + demo fallbacks
+sarvam.js    11 Sarvam product clients (105B, Saaras, Bulbul, Mayura,
+             Dictate, Document AI, Voice Agents, Token Factory, Prism,
+             Content Studio, Cowork) + demo fallbacks
 app.js       UI wiring, rendering, localStorage state, i18n (en/te/hi)
 server.js    Optional zero-dependency Node static server
 tests/       node:test unit tests for logic.js

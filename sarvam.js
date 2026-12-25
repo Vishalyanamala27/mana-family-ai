@@ -1,7 +1,7 @@
 /*
  * Mana Family AI — Sarvam AI integrations.
  *
- * Seven Sarvam products, real code paths, key supplied by the user at runtime
+ * Eleven Sarvam products, real code paths, key supplied by the user at runtime
  * and kept only in browser localStorage (never committed to the repo):
  *
  *   1. Sarvam 105B  — POST https://api.sarvam.ai/v2/chat/completions
@@ -16,6 +16,14 @@
  *                     model "sarvam-vision-v1" (scan a family letter)
  *   7. Voice Agents — POST https://apps.sarvam.ai/api/outbounds/v1/orgs/{org}/
  *                     workspaces/{ws}/outbounds (consented reminder call)
+ *   8. Token Factory— POST https://api.sarvam.ai/v2/chat/completions
+ *                     model "gemma4" (fast weekly family-call plan)
+ *   9. Sarvam Prism — POST https://api.sarvam.ai/v2/systemone
+ *                     model "sarvam-prism" (who to call first decision)
+ *  10. Content Studio— POST https://api.sarvam.ai/dubbing/jobs
+ *                     (dub a family video/audio into another language)
+ *  11. Cowork       — POST https://chat.sarvamclaw.sarvam.ai/v1/conversations
+ *                     + /v1/responses (ask your Cowork family-planner agent)
  *
  * Every function resolves to { source: "sarvam" | "demo", ... } so the UI can
  * label demo fallbacks honestly when no key is saved or an API call fails.
@@ -372,6 +380,233 @@
     return res.json();
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 8) Token Factory — fast open-weight model (Gemma 4) weekly plan     */
+  /* ------------------------------------------------------------------ */
+  function demoWeekPlan(members) {
+    var due = (members || []).slice(0, 4);
+    if (!due.length) return "Add family members first, then plan your week.";
+    return "This week: " + due.map(function (m, i) {
+      return ["Mon", "Wed", "Fri", "Sun"][i] + " call " + m.name +
+        (m.notes ? " (" + String(m.notes).split(";")[0] + ")" : "");
+    }).join(" · ") + ". Keep each call short, warm and unhurried.";
+  }
+  async function tokenFactoryPlan(members) {
+    if (!hasKey()) return { source: "demo", text: demoWeekPlan(members), note: "No API key saved" };
+    var list = (members || []).map(function (m) {
+      return m.name + " (" + (m.relation || "family") + ", every " + m.callEveryDays +
+        " days, " + langName(m.language) + (m.notes ? ", " + m.notes : "") + ")";
+    }).join("; ");
+    try {
+      var res = await fetch(API_BASE + "/v2/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "api-subscription-key": getKey() },
+        body: JSON.stringify({
+          model: "gemma4",
+          messages: [
+            { role: "system", content: "You plan gentle weekly family call schedules." },
+            { role: "user", content: "Make a simple 7-day family call plan (max 90 words, day by day) for: " + list }
+          ],
+          temperature: 0.6, max_tokens: 320
+        })
+      });
+      if (!res.ok) throw new Error(await readError(res));
+      var data = await res.json();
+      var text = data && data.choices && data.choices[0] && data.choices[0].message &&
+        data.choices[0].message.content;
+      if (!text) throw new Error("Empty response from Token Factory");
+      return { source: "sarvam", text: String(text).trim(), model: "gemma4" };
+    } catch (err) {
+      return { source: "demo", text: demoWeekPlan(members), note: String(err.message || err) };
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 9) Sarvam Prism — decision model: who should I call first?          */
+  /* ------------------------------------------------------------------ */
+  function demoPrism(members) {
+    var sorted = (members || []).slice().sort(function (a, b) {
+      return (a.lastCalledAt || 0) - (b.lastCalledAt || 0);
+    });
+    var first = sorted[0];
+    return { source: "demo", choice: first ? first.name : "—",
+      confidence: first ? 0.7 : 0, urgency: first && !first.lastCalledAt ? 5 : 3,
+      note: "No API key saved — most-overdue member chosen locally" };
+  }
+  async function prismWhoFirst(members) {
+    if (!members || !members.length) return demoPrism(members);
+    if (!hasKey()) return demoPrism(members);
+    var criteria = {};
+    members.slice(0, 12).forEach(function (m) {
+      var days = m.lastCalledAt ? Math.floor((Date.now() - m.lastCalledAt) / 86400000) : null;
+      criteria[m.id] = m.name + ", " + (m.relation || "family") + ", call every " +
+        m.callEveryDays + " days, " + (days === null ? "never called" : "last called " + days + " days ago");
+    });
+    try {
+      var res = await fetch(API_BASE + "/v2/systemone", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "api-subscription-key": getKey() },
+        body: JSON.stringify({
+          model: "sarvam-prism",
+          state: "Family members due for a call: " + Object.values(criteria).join("; "),
+          questions: {
+            who_first: { type: "choice",
+              instructions: "Who should be called first today?", criteria: criteria },
+            urgency: { type: "score",
+              instructions: "How urgent is calling family today?",
+              criteria: ["not urgent", "low", "medium", "high", "call right now"] },
+            call_today: { type: "noul",
+              instructions: "Should a family call happen today?",
+              criteria: { "true": "yes, someone is due or overdue", "false": "no, everyone was called recently" } }
+          }
+        })
+      });
+      if (!res.ok) throw new Error(await readError(res));
+      var data = await res.json();
+      var answers = (data && (data.answers || data.data)) || {};
+      var who = answers.who_first || {};
+      var chosen = members.filter(function (m) { return m.id === who.choice; })[0];
+      return { source: "sarvam",
+        choice: chosen ? chosen.name : (who.choice || "—"),
+        confidence: who.confidence,
+        urgency: answers.urgency && answers.urgency.score,
+        callToday: answers.call_today && answers.call_today.noul,
+        probabilities: who.probabilities };
+    } catch (err) {
+      var d = demoPrism(members); d.note = String(err.message || err); return d;
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 10) Content Studio — dub a family video/audio (Dubbing API)         */
+  /*     Billed per minute per target language; UI confirms cost first.  */
+  /* ------------------------------------------------------------------ */
+  async function dubFamilyMedia(file, sourceCode, targetCode, onStatus) {
+    if (!file) throw new Error("No file chosen");
+    if (sourceCode === targetCode) throw new Error("Source and target language must differ");
+    if (!hasKey()) {
+      return { source: "demo", jobId: "demo-job",
+        text: "Demo: your family video would be dubbed from " + langName(sourceCode) +
+          " to " + langName(targetCode) + " keeping the speaker's own voice, with subtitles.",
+        note: "No API key saved — no job created, no credits used" };
+    }
+    var base = API_BASE + "/dubbing";
+    var headers = { "Content-Type": "application/json", "api-subscription-key": getKey() };
+    var cres = await fetch(base + "/jobs", {
+      method: "POST", headers: headers,
+      body: JSON.stringify({
+        src_lang: sourceCode, target_langs: [targetCode],
+        export_options: ["audio", "srt"], voice_cloning: true, num_speakers: 1,
+        register: "modern-colloquial", editor_flow: false, job_name: file.name || "family-media"
+      })
+    });
+    if (!cres.ok) throw new Error(await readError(cres));
+    var created = await cres.json();
+    var cdata = created.data || created;
+    var jobId = cdata.job_id || cdata.id;
+    var uploadUrl = cdata.upload_url;
+    if (!jobId || !uploadUrl) throw new Error("Content Studio did not return job/upload URL");
+    if (onStatus) onStatus("Uploading to Content Studio…");
+    var ures = await fetch(uploadUrl, {
+      method: "PUT",
+      headers: { "x-ms-blob-type": "BlockBlob", "Content-Type": file.type || "application/octet-stream" },
+      body: file
+    });
+    if (!ures.ok) throw new Error("Upload failed: " + ures.status);
+    var sres = await fetch(base + "/jobs/" + encodeURIComponent(jobId) + "/start",
+      { method: "POST", headers: headers });
+    if (!sres.ok) throw new Error(await readError(sres));
+    if (onStatus) onStatus("Dubbing job " + jobId + " started…");
+    for (var attempt = 0; attempt < 40; attempt++) {
+      await new Promise(function (r) { setTimeout(r, 5000); });
+      var lres = await fetch(base + "/jobs/" + encodeURIComponent(jobId) + "/live-status",
+        { headers: { "api-subscription-key": getKey() } });
+      if (!lres.ok) break;
+      var live = await lres.json();
+      var ld = live.data || live;
+      var status = String(ld.status || ld.state || "").toLowerCase();
+      if (onStatus) onStatus("Content Studio: " + (status || "processing") +
+        (ld.progress != null ? " " + ld.progress + "%" : "") + "…");
+      if (["completed", "complete", "succeeded", "done"].indexOf(status) >= 0) break;
+      if (["failed", "error", "cancelled"].indexOf(status) >= 0)
+        throw new Error(ld.error_message || "Dubbing job failed");
+    }
+    var eres = await fetch(base + "/jobs/" + encodeURIComponent(jobId) + "/export-status",
+      { headers: { "api-subscription-key": getKey() } });
+    var exportsList = [];
+    if (eres.ok) {
+      var edata = await eres.json();
+      exportsList = ((edata.data || edata).exports || []).filter(function (e) {
+        return e && e.download_url;
+      }).map(function (e) {
+        return { language: e.language || e.target_lang || targetCode,
+                 format: e.format || e.export_type || "file", url: e.download_url };
+      });
+    }
+    return { source: "sarvam", jobId: jobId, exports: exportsList,
+      text: exportsList.length ? "Dubbed exports ready below."
+        : "Job " + jobId + " is still rendering — check again shortly." };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 11) Cowork — ask your Sarvam Cowork family-planner agent            */
+  /*     Agent created in the Cowork app; user pastes its agent ID.      */
+  /* ------------------------------------------------------------------ */
+  function coworkBlueprint() {
+    return {
+      name: "Mana Family Planner",
+      instructions: "You are a warm family-call planner. Given family members, " +
+        "who is due and their notes, suggest who to call today, a kind opener " +
+        "in their language, and a simple weekly rhythm. Never ask for money or OTPs.",
+      suggested_prompts: ["Who should I call today?", "Plan my family calls this week",
+        "Give a festival wish for Ammamma in Telugu"]
+    };
+  }
+  async function askCowork(agentId, message, members) {
+    if (!hasKey() || !agentId) {
+      return { source: "demo", text: demoWeekPlan(members),
+        note: !hasKey() ? "No API key saved" : "Paste your Cowork agent ID (create the agent in Sarvam Cowork first)" };
+    }
+    var base = "https://chat.sarvamclaw.sarvam.ai";
+    var headers = { "Content-Type": "application/json",
+      "Authorization": "Bearer " + getKey(), "X-Panja-Origin": "managed_agents" };
+    try {
+      var cres = await fetch(base + "/v1/conversations", {
+        method: "POST", headers: headers, body: JSON.stringify({ agentId: agentId })
+      });
+      if (!cres.ok) throw new Error(await readError(cres));
+      var conv = await cres.json();
+      var sessionId = conv.id || (conv.data && conv.data.id);
+      if (!sessionId) throw new Error("Cowork did not return a session id");
+      var context = (members || []).map(function (m) {
+        return m.name + " (" + (m.relation || "family") + ", every " + m.callEveryDays + "d)";
+      }).join(", ");
+      var rres = await fetch(base + "/v1/responses", {
+        method: "POST", headers: headers,
+        body: JSON.stringify({ id: sessionId, agentId: agentId,
+          message: { id: "msg-" + Date.now().toString(36), role: "user",
+            parts: [{ type: "text", text: message + "\nFamily: " + context }] } })
+      });
+      if (!rres.ok) throw new Error(await readError(rres));
+      var raw = await rres.text();
+      var text = "";
+      raw.split("\n").forEach(function (line) {
+        var s = line.replace(/^data:\s*/, "").trim();
+        if (!s || s === "[DONE]") return;
+        try {
+          var ev = JSON.parse(s);
+          if (ev.type === "text-delta" && ev.delta) text += ev.delta;
+          else if (ev.final_output) text = ev.final_output;
+          else if (ev.text) text += ev.text;
+        } catch (e) { /* non-JSON stream line */ }
+      });
+      if (!text.trim()) throw new Error("Empty reply from Cowork agent");
+      return { source: "sarvam", text: text.trim() };
+    } catch (err) {
+      return { source: "demo", text: demoWeekPlan(members), note: String(err.message || err) };
+    }
+  }
+
   global.ManaSarvam = {
     getKey: getKey,
     setKey: setKey,
@@ -384,6 +619,11 @@
     dictateVoiceNote: dictateVoiceNote,
     parseDocument: parseDocument,
     voiceAgentBlueprint: voiceAgentBlueprint,
-    placeVoiceAgentCall: placeVoiceAgentCall
+    placeVoiceAgentCall: placeVoiceAgentCall,
+    tokenFactoryPlan: tokenFactoryPlan,
+    prismWhoFirst: prismWhoFirst,
+    dubFamilyMedia: dubFamilyMedia,
+    coworkBlueprint: coworkBlueprint,
+    askCowork: askCowork
   };
 })(typeof window !== "undefined" ? window : globalThis);
