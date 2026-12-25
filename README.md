@@ -24,10 +24,13 @@ Ammamma. The guilt is real, but so is the friction: *who* is overdue,
 - **Nudge** — due calls rise to the top with a gentle banner, a streak to
   protect, and weekly call counts.
 - **Start** — when words feel hard, **Sarvam 105B** drafts a warm opener in
-  Telugu, Hindi or English, personalised with your notes.
+  10 Indian languages, personalised with your notes.
 - **Talk** — one tap to call (`tel:`) or WhatsApp with the message pre-filled.
-  **Saaras** transcribes voice notes, **Bulbul** speaks messages aloud —
-  handy for elders who prefer listening over reading.
+  **Saaras** transcribes voice notes, **Dictate** cleans them into
+  ready-to-send messages, **Bulbul** speaks messages aloud (handy for
+  elders who prefer listening), **Mayura** translates between family
+  languages, **Document AI** reads scanned family letters, and
+  **Voice Agents** can place a consented reminder check-in call.
 
 ## Features
 
@@ -38,19 +41,27 @@ Ammamma. The guilt is real, but so is the friction: *who* is overdue,
 - 💬 AI conversation-starter generator (member, language, tone)
 - 🎙 Voice-note recording (MediaRecorder) or audio upload → transcription
 - 🔊 Text-to-speech playback for starters, transcripts and custom messages
-- 🌐 Interface in **English / తెలుగు / हिन्दी**
+- 🌐 **10 Indian languages** — Telugu, Hindi, Tamil, Kannada, Malayalam,
+  Marathi, Bengali, Gujarati, Punjabi, Odia (+ English); interface in
+  English / తెలుగు / हिन्दी
+- 🌐 Mayura translation, ✨ Dictate clean-up, 📄 Document AI letter scan,
+  📞 Voice Agents consented reminder call
 - 🧪 Demo seed data + clearly labelled demo fallbacks — the whole app works
   with no API key; live Sarvam features switch on when you add your key
 - 📱 Responsive, accessible (labels, focus states, aria-live, keyboard Esc),
   zero build step, zero dependencies
 
-## Sarvam products used (3)
+## Sarvam products used (7)
 
 | Product | Model | Endpoint | Used for |
 |---|---|---|---|
 | **Sarvam 105B** | `sarvam-105b-conversations` | `POST https://api.sarvam.ai/v2/chat/completions` | Warm, personalised conversation starters / check-in messages in Telugu, Hindi, English |
 | **Saaras** | `saaras:v4`, `mode: codemix` | `POST https://api.sarvam.ai/speech-to-text` (multipart) | Transcribing recorded/uploaded voice notes (code-mixed Telugu/Hindi/English) |
-| **Bulbul** | `bulbul:v3`, speaker `neha` (te) / `priya` (hi/en) | `POST https://api.sarvam.ai/text-to-speech` | Speaking starters/messages aloud; base64 `audios[0]` decoded and played in-browser |
+| **Bulbul** | `bulbul:v3`, speaker `neha` (te) / `priya` (others) | `POST https://api.sarvam.ai/text-to-speech` | Speaking starters/messages aloud in 10 Indian languages; base64 `audios[0]` decoded and played in-browser |
+| **Mayura / Sarvam Translate** | `mayura:v1`, `modern-colloquial` | `POST https://api.sarvam.ai/translate` | Translating family messages between 10 Indian languages + English |
+| **Dictate** | `dictate-v1`, `mode: codemix`, family-name vocabulary | `POST https://api.sarvam.ai/v2/dictate` (multipart) | Cleaning a spoken voice note into a ready-to-send WhatsApp message |
+| **Document AI** | `sarvam-vision-v1` | `POST https://api.sarvam.ai/doc-ai/v1/job/parse` + status/results polling | Scanning a family letter/note (photo/PDF) into readable text |
+| **Voice Agents** | Instant outbound call | `POST https://apps.sarvam.ai/api/outbounds/v1/orgs/{org}/workspaces/{ws}/outbounds` (`X-API-Key`) | Consented reminder/check-in call when you cannot call yourself; blueprint export + payload preview, explicit consent + confirm required |
 
 Auth uses the `api-subscription-key` header. The key is entered by the user
 in **Settings** and stored **only in that browser's `localStorage`** — it is
@@ -69,7 +80,8 @@ index.html   Page structure (hero, family grid, AI studio, modals)
 styles.css   Warm, responsive, accessible styling — no framework
 logic.js     Pure logic: phone/links, due status, streaks, validation,
              localized fallback starters (unit-tested, DOM-free)
-sarvam.js    Sarvam 105B / Saaras / Bulbul clients + demo fallbacks
+sarvam.js    7 Sarvam product clients (105B, Saaras, Bulbul, Mayura,
+             Dictate, Document AI, Voice Agents) + demo fallbacks
 app.js       UI wiring, rendering, localStorage state, i18n (en/te/hi)
 server.js    Optional zero-dependency Node static server
 tests/       node:test unit tests for logic.js
@@ -127,8 +139,9 @@ revoke it in Indus and create a fresh one.
 
 - Family data (names, numbers, notes, call log) never leaves the device —
   it lives in `localStorage` only. There is no backend and no analytics.
-- The only network calls are the ones you trigger: starter text, voice-note
-  audio, and text-to-speech text sent to Sarvam's API with your own key.
+- The only network calls are the ones you trigger: starter/translate text, voice-note audio, letter scans and
+  text-to-speech text sent to Sarvam's API with your own key. Voice Agent
+  calls are placed only after explicit consent + confirm ticks.
 - Demo seed members use clearly fake numbers (`+91 900000000x`) and are
   badged "demo"; delete or reset them anytime.
 - Call/WhatsApp buttons simply open your phone's dialer/WhatsApp — the app
@@ -157,7 +170,7 @@ revoke it in Indus and create a fresh one.
 - [ ] Festival & birthday awareness with Sarvam-generated wishes
 - [ ] Voice-first mode for elders: Saaras in → Sarvam 105B reply → Bulbul out
 - [ ] Family tree view and shared family circle (opt-in sync)
-- [ ] More Indian languages across UI and starters
+- [x] 10 Indian languages across starters, voice, translate and speech
 - [ ] Call outcome notes ("spoke 10 min, she's well") with gentle follow-ups
 
 ## License

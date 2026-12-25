@@ -106,6 +106,20 @@
     return { ok: errors.length === 0, errors: errors };
   }
 
+  var LANGUAGES = [
+    { code: "te-IN", name: "Telugu", native: "తెలుగు" },
+    { code: "hi-IN", name: "Hindi", native: "हिन्दी" },
+    { code: "ta-IN", name: "Tamil", native: "தமிழ்" },
+    { code: "kn-IN", name: "Kannada", native: "ಕನ್ನಡ" },
+    { code: "ml-IN", name: "Malayalam", native: "മലയാളം" },
+    { code: "mr-IN", name: "Marathi", native: "मराठी" },
+    { code: "bn-IN", name: "Bengali", native: "বাংলা" },
+    { code: "gu-IN", name: "Gujarati", native: "ગુજરાતી" },
+    { code: "pa-IN", name: "Punjabi", native: "ਪੰਜਾਬੀ" },
+    { code: "or-IN", name: "Odia", native: "ଓଡ଼ିଆ" },
+    { code: "en-IN", name: "English", native: "English" }
+  ];
+
   var STARTERS = {
     en: [
       "Hi {name}! I was just thinking of you. How has your week been — anything new at home?",
@@ -128,10 +142,20 @@
       "नमस्ते {name}। अपने दिन की एक छोटी-सी कहानी सुनाइए — मेरे पास सुनने का समय है।",
       "हाय {name}, आपकी बातें याद आती हैं। क्या आज शाम आराम से बात करें?"
     ]
+    ,
+    ta: ["வணக்கம் {name}! உங்களைப் பற்றித்தான் நினைத்துக் கொண்டிருந்தேன். இந்த வாரம் எப்படி இருந்தது? உடல்நலம் எப்படி இருக்கிறது?"],
+    kn: ["ನಮಸ್ಕಾರ {name}! ನಿಮ್ಮ ಬಗ್ಗೆಯೇ ಯೋಚಿಸುತ್ತಿದ್ದೆ. ಈ ವಾರ ಹೇಗಿತ್ತು? ನಿಮ್ಮ ಆರೋಗ್ಯ ಹೇಗಿದೆ?"],
+    ml: ["നമസ്കാരം {name}! നിങ്ങളെക്കുറിച്ച് തന്നെ ചിന്തിക്കുകയായിരുന്നു. ഈ ആഴ്ച എങ്ങനെയുണ്ടായിരുന്നു? ആരോഗ്യം എങ്ങനെയുണ്ട്?"],
+    mr: ["नमस्कार {name}! तुमचाच विचार करत होतो. हा आठवडा कसा गेला? तुमची तब्येत कशी आहे?"],
+    bn: ["নমস্কার {name}! আপনার কথাই ভাবছিলাম। এই সপ্তাহটা কেমন গেল? আপনার শরীর কেমন আছে?"],
+    gu: ["નમસ્તે {name}! તમારા વિશે જ વિચારતો હતો. આ અઠવાડિયું કેવું રહ્યું? તમારી તબિયત કેવી છે?"],
+    pa: ["ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ {name}! ਤੁਹਾਡੇ ਬਾਰੇ ਹੀ ਸੋਚ ਰਿਹਾ ਸੀ। ਇਹ ਹਫ਼ਤਾ ਕਿਵੇਂ ਰਿਹਾ? ਤੁਹਾਡੀ ਸਿਹਤ ਕਿਵੇਂ ਹੈ?"],
+    or: ["ନମସ୍କାର {name}! ତୁମ କଥା ହିଁ ଭାବୁଥିଲି। ଏ ସପ୍ତାହ କେମିତି ଗଲା? ତୁମ ସ୍ୱାସ୍ଥ୍ୟ କେମିତି ଅଛି?"]
   };
 
   function fallbackStarter(member, lang, seed) {
-    var list = STARTERS[lang] || STARTERS.en;
+    var key = String(lang || "en").slice(0, 2);
+    var list = STARTERS[key] || STARTERS.en;
     var idx = Math.abs(Number(seed) || 0) % list.length;
     var name = (member && member.name) || "there";
     return list[idx].replace(/\{name\}/g, name);
@@ -159,7 +183,8 @@
     validateMember: validateMember,
     fallbackStarter: fallbackStarter,
     initials: initials,
-    STARTERS: STARTERS
+    STARTERS: STARTERS,
+    LANGUAGES: LANGUAGES
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;

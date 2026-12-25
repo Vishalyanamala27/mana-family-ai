@@ -16,13 +16,13 @@
     en: {
       tagline: "Call family more, with love", settings: "Settings",
       heroTitle: "A small call can make their whole day.",
-      heroBody: "Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in Telugu, Hindi or English — powered by Sarvam 105B, Saaras and Bulbul.",
+      heroBody: "Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in 10 Indian languages — powered by 7 Sarvam products: 105B, Saaras, Bulbul, Mayura, Dictate, Document AI and Voice Agents.",
       addMember: "Add family member", tryAi: "Try the AI studio",
       statDue: "due for a call", statStreak: "day streak", statWeek: "calls this week", statMembers: "family members",
       familyTitle: "Your family circle", resetDemo: "Reset demo data",
       emptyState: "No family members yet. Add your first loved one to begin.",
       aiTitle: "AI studio",
-      aiNote: "Works in demo mode without a key. Add your Sarvam API key in Settings for live Sarvam 105B, Saaras and Bulbul.",
+      aiNote: "Works in demo mode without a key. Add your Sarvam API key in Settings for live use of all 7 Sarvam products.",
       starterTitle: "Conversation starter", forWhom: "For whom?", language: "Language", tone: "Tone",
       generate: "Generate starter", copy: "Copy", listen: "Listen",
       voiceTitle: "Voice note → text", record: "Record", uploadAudio: "Upload audio", transcribe: "Transcribe with Saaras",
@@ -35,7 +35,7 @@
       privacyNote: "Your family list and API key stay in this browser's localStorage. Nothing is uploaded except the text/audio you send to Sarvam APIs.",
       name: "Name", relation: "Relation", phone: "Phone (with country code)", callEvery: "Call every (days)",
       notes: "Notes (favourite topics, health, festivals…)", cancel: "Cancel", save: "Save",
-      keyHelp: "Paste your Sarvam API key to enable live Sarvam 105B, Saaras and Bulbul. It is stored only in this browser (localStorage) and sent only to api.sarvam.ai.",
+      keyHelp: "Paste your Sarvam API key to enable all 7 live Sarvam products. It is stored only in this browser (localStorage) and sent only to api.sarvam.ai.",
       saveKey: "Save key", clearKey: "Remove key", close: "Close",
       call: "Call", whatsapp: "WhatsApp", markCalled: "Mark called", starter: "Starter", edit: "Edit", del: "Delete",
       dueNow: "Due now", neverCalled: "Not called yet", calledToday: "Called today",
@@ -246,6 +246,12 @@
         (m.relation ? " (" + esc(m.relation) + ")" : "") + "</option>";
     }).join("");
     if (prev && members.some(function (m) { return m.id === prev; })) sel.value = prev;
+    var agentSel = $("agentMember");
+    if (agentSel) {
+      var agentPrev = agentSel.value;
+      agentSel.innerHTML = sel.innerHTML;
+      if (agentPrev && members.some(function (m) { return m.id === agentPrev; })) agentSel.value = agentPrev;
+    }
     updateStarterLinks();
   }
 
@@ -436,7 +442,7 @@
       };
       mediaRecorder.start();
       $("recordBtn").textContent = "■ Stop";
-      $("recordStatus").textContent = "Recording… speak in Telugu / Hindi / English (max ~30s for Saaras REST).";
+      $("recordStatus").textContent = "Recording… speak in any of 10 Indian languages (max ~30s for Saaras REST).";
       setTimeout(function () {
         if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop();
       }, 30000);
@@ -458,6 +464,7 @@
     audio.src = URL.createObjectURL(blob);
     audio.hidden = false;
     $("transcribeBtn").disabled = false;
+    $("dictateBtn").disabled = false;
   }
 
   $("transcribeBtn").addEventListener("click", async function () {
@@ -492,6 +499,132 @@
   }
   $("speakBtn").addEventListener("click", function () {
     speakAndReport($("speakText").value.trim(), $("speakLang").value, $("speakStatus"));
+  });
+
+
+  /* Dictate — clean the same voice note into a ready-to-send message */
+  $("dictateBtn").addEventListener("click", async function () {
+    if (!recordedBlob) return;
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = "…";
+    try {
+      var vocab = members.map(function (m) { return m.name; });
+      var result = await S.dictateVoiceNote(recordedBlob, $("voiceLang").value, vocab);
+      currentTranscript = result.text || currentTranscript;
+      $("transcriptOut").innerHTML = sourceTag(result) + esc(result.text || result.note || "");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✨ Clean message with Dictate";
+    }
+  });
+
+  /* ---------------- AI studio: translate (Mayura) ---------------- */
+  var currentTranslation = "";
+  $("translateBtn").addEventListener("click", async function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = "…";
+    try {
+      var result = await S.translateMessage(
+        $("translateText").value.trim(), $("translateFrom").value, $("translateTo").value);
+      currentTranslation = result.text;
+      $("translateOut").innerHTML = sourceTag(result) + esc(result.text) +
+        (result.note ? '<p class="hint">' + esc(result.note) + "</p>" : "");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Translate with Mayura";
+    }
+  });
+  $("copyTranslate").addEventListener("click", function () { copyText(currentTranslation); });
+  $("speakTranslate").addEventListener("click", function () {
+    if (currentTranslation) speakAndReport(currentTranslation, $("translateTo").value, $("speakStatus"));
+  });
+
+  /* ---------------- AI studio: Document AI ---------------- */
+  var docBlob = null;
+  var currentDocText = "";
+  $("docFile").addEventListener("change", function () {
+    if (this.files && this.files[0]) {
+      docBlob = this.files[0];
+      $("docStatus").textContent = docBlob.name + " ✓";
+      $("docBtn").disabled = false;
+    }
+  });
+  $("docBtn").addEventListener("click", async function () {
+    if (!docBlob) return;
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = "…";
+    try {
+      var result = await S.parseDocument(docBlob, $("docLang").value, function (msg) {
+        $("docStatus").textContent = msg;
+      });
+      currentDocText = result.text;
+      $("docOut").innerHTML = sourceTag(result) + esc(result.text) +
+        (result.note ? '<p class="hint">' + esc(result.note) + "</p>" : "");
+      $("docStatus").textContent = "Done ✓";
+    } catch (err) {
+      $("docStatus").textContent = String(err.message || err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Read with Document AI";
+    }
+  });
+  $("copyDoc").addEventListener("click", function () { copyText(currentDocText); });
+  $("speakDoc").addEventListener("click", function () {
+    if (currentDocText) speakAndReport(currentDocText.slice(0, 2400), $("docLang").value, $("docStatus"));
+  });
+
+  /* ---------------- AI studio: Voice Agents ---------------- */
+  function agentPayload() {
+    var m = memberById($("agentMember").value) || members[0] || {};
+    return {
+      app_id: $("agentApp").value.trim(),
+      connection_id: $("agentConn").value.trim(),
+      from_number: $("agentFrom").value.trim(),
+      to_number: $("agentTo").value.trim() || m.phone || "",
+      metadata: { source: "mana-family-ai", member_name: m.name || "" },
+      blueprint: S.voiceAgentBlueprint(m, m.language || "te-IN")
+    };
+  }
+  $("agentMember").addEventListener("change", function () {
+    var m = memberById(this.value);
+    if (m) $("agentTo").value = m.phone || "";
+  });
+  $("agentBlueprint").addEventListener("click", function () {
+    var m = memberById($("agentMember").value) || members[0];
+    var bp = S.voiceAgentBlueprint(m, m && m.language);
+    $("agentOut").innerHTML = "<pre>" + esc(JSON.stringify(bp, null, 2)) + "</pre>";
+    copyText(JSON.stringify(bp, null, 2));
+  });
+  $("agentPreview").addEventListener("click", function () {
+    $("agentOut").innerHTML = "<pre>" + esc(JSON.stringify(agentPayload(), null, 2)) + "</pre>";
+  });
+  $("agentCall").addEventListener("click", async function () {
+    if (!$("agentConsent").checked || !$("agentConfirm").checked) {
+      $("agentOut").textContent = "Tick both consent and confirm boxes first — real calls are never placed without permission.";
+      return;
+    }
+    var config = { orgId: $("agentOrg").value.trim(), workspaceId: $("agentWs").value.trim() };
+    if (!config.orgId || !config.workspaceId || !$("agentApp").value.trim() ||
+        !$("agentConn").value.trim() || !$("agentFrom").value.trim() || !$("agentTo").value.trim()) {
+      $("agentOut").textContent = "Fill Organisation, Workspace, App, Connection, agent phone and family phone first.";
+      return;
+    }
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = "Calling…";
+    try {
+      var result = await S.placeVoiceAgentCall(config, agentPayload());
+      $("agentOut").innerHTML = '<span class="tag tag-live">Sarvam AI · live</span>' +
+        esc("Reminder call requested ✓ " + JSON.stringify(result).slice(0, 300));
+    } catch (err) {
+      $("agentOut").textContent = String(err.message || err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Place reminder call";
+    }
   });
 
   /* ---------------- settings / API key ---------------- */

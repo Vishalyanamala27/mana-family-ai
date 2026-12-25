@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mana Family AI — Call Family More</title>
-<meta name="description" content="Mana Family AI helps you call family more: gentle reminders, one-tap calls, and warm conversation starters in Telugu, Hindi and English, powered by Sarvam AI.">
+<meta name="description" content="Mana Family AI helps you call family more: gentle reminders, one-tap calls, and warm conversation starters in 10 Indian languages, powered by 7 Sarvam AI products.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 18c0 14 12 26 26 26l4-8-11-5-4 4c-4-2-7-5-9-9l4-4-5-11z' fill='%23fff7ed'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -38,7 +38,7 @@
     <div class="hero-copy">
       <p class="eyebrow">Sarvam Year-End Hackathon · Track 6 · Call Family More</p>
       <h1 id="heroTitle" data-i18n="heroTitle">A small call can make their whole day.</h1>
-      <p data-i18n="heroBody">Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in Telugu, Hindi or English — powered by Sarvam 105B, Saaras and Bulbul.</p>
+      <p data-i18n="heroBody">Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in 10 Indian languages — powered by Sarvam 105B, Saaras, Bulbul, Mayura, Dictate, Document AI and Voice Agents.</p>
       <div class="hero-actions">
         <button id="heroAdd" class="btn btn-primary" type="button">+ <span data-i18n="addMember">Add family member</span></button>
         <a class="btn btn-soft" href="#ai-studio" data-i18n="tryAi">Try the AI studio</a>
@@ -73,7 +73,7 @@
   <section id="ai-studio" aria-labelledby="aiTitle">
     <div class="section-head">
       <h2 id="aiTitle" data-i18n="aiTitle">AI studio</h2>
-      <p class="section-note" data-i18n="aiNote">Works in demo mode without a key. Add your Sarvam API key in Settings for live Sarvam 105B, Saaras and Bulbul.</p>
+      <p class="section-note" data-i18n="aiNote">Works in demo mode without a key. Add your Sarvam API key in Settings for live use of all 7 Sarvam products in 10 Indian languages.</p>
     </div>
 
     <div class="studio-grid">
@@ -88,6 +88,14 @@
             <select id="starterLang">
               <option value="te-IN">తెలుగు (Telugu)</option>
               <option value="hi-IN">हिन्दी (Hindi)</option>
+              <option value="ta-IN">தமிழ் (Tamil)</option>
+              <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+              <option value="ml-IN">മലയാളം (Malayalam)</option>
+              <option value="mr-IN">मराठी (Marathi)</option>
+              <option value="bn-IN">বাংলা (Bengali)</option>
+              <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+              <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
               <option value="en-IN">English</option>
             </select>
           </label>
@@ -111,12 +119,20 @@
 
       <article class="panel" aria-labelledby="voiceTitle">
         <h3 id="voiceTitle">🎙 <span data-i18n="voiceTitle">Voice note → text</span></h3>
-        <p class="panel-note">Saaras · <code>saaras:v4</code> · codemix</p>
+        <p class="panel-note">Saaras · <code>saaras:v4</code> · Dictate · <code>dictate-v1</code></p>
         <label><span data-i18n="language">Language</span>
           <select id="voiceLang">
             <option value="te-IN">తెలుగు (Telugu)</option>
-            <option value="hi-IN">हिन्दी (Hindi)</option>
-            <option value="en-IN">English</option>
+              <option value="hi-IN">हिन्दी (Hindi)</option>
+              <option value="ta-IN">தமிழ் (Tamil)</option>
+              <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+              <option value="ml-IN">മലയാളം (Malayalam)</option>
+              <option value="mr-IN">मराठी (Marathi)</option>
+              <option value="bn-IN">বাংলা (Bengali)</option>
+              <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+              <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
+              <option value="en-IN">English</option>
           </select>
         </label>
         <div class="row wrap">
@@ -129,6 +145,7 @@
         <p id="recordStatus" class="hint" role="status"></p>
         <audio id="voicePreview" controls hidden></audio>
         <button id="transcribeBtn" class="btn btn-primary btn-block" type="button" disabled data-i18n="transcribe">Transcribe with Saaras</button>
+        <button id="dictateBtn" class="btn btn-soft btn-block" type="button" disabled>✨ Clean message with Dictate</button>
         <div id="transcriptOut" class="output" aria-live="polite"></div>
         <div class="row wrap">
           <button id="copyTranscript" class="btn btn-soft" type="button" data-i18n="copy">Copy</button>
@@ -144,13 +161,127 @@
         </label>
         <label><span data-i18n="language">Language</span>
           <select id="speakLang">
-            <option value="te-IN">తెలుగు (Telugu) · neha</option>
-            <option value="hi-IN">हिन्दी (Hindi) · priya</option>
-            <option value="en-IN">English · priya</option>
+            <option value="te-IN">తెలుగు (Telugu)</option>
+            <option value="hi-IN">हिन्दी (Hindi)</option>
+            <option value="ta-IN">தமிழ் (Tamil)</option>
+            <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml-IN">മലയാളം (Malayalam)</option>
+            <option value="mr-IN">मराठी (Marathi)</option>
+            <option value="bn-IN">বাংলা (Bengali)</option>
+            <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+            <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
+            <option value="en-IN">English</option>
           </select>
         </label>
         <button id="speakBtn" class="btn btn-primary btn-block" type="button" data-i18n="speak">Speak with Bulbul</button>
         <p id="speakStatus" class="hint" role="status"></p>
+      </article>
+
+      <article class="panel" aria-labelledby="translateTitle">
+        <h3 id="translateTitle">🌐 Translate message</h3>
+        <p class="panel-note">Mayura / Sarvam Translate · <code>mayura:v1</code></p>
+        <label><span data-i18n="message">Message</span>
+          <textarea id="translateText" rows="3" maxlength="1000">Amma, I will call you tomorrow evening. How is your health?</textarea>
+        </label>
+        <div class="row">
+          <label>From
+            <select id="translateFrom">
+              <option value="en-IN">English</option>
+              <option value="te-IN">తెలుగు (Telugu)</option>
+              <option value="hi-IN">हिन्दी (Hindi)</option>
+              <option value="ta-IN">தமிழ் (Tamil)</option>
+              <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+              <option value="ml-IN">മലയാളം (Malayalam)</option>
+              <option value="mr-IN">मराठी (Marathi)</option>
+              <option value="bn-IN">বাংলা (Bengali)</option>
+              <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+              <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
+            </select>
+          </label>
+          <label>To
+            <select id="translateTo">
+              <option value="te-IN">తెలుగు (Telugu)</option>
+            <option value="hi-IN">हिन्दी (Hindi)</option>
+            <option value="ta-IN">தமிழ் (Tamil)</option>
+            <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml-IN">മലയാളം (Malayalam)</option>
+            <option value="mr-IN">मराठी (Marathi)</option>
+            <option value="bn-IN">বাংলা (Bengali)</option>
+            <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+            <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
+            <option value="en-IN">English</option>
+            </select>
+          </label>
+        </div>
+        <button id="translateBtn" class="btn btn-primary btn-block" type="button">Translate with Mayura</button>
+        <div id="translateOut" class="output" aria-live="polite"></div>
+        <div class="row wrap">
+          <button id="copyTranslate" class="btn btn-soft" type="button" data-i18n="copy">Copy</button>
+          <button id="speakTranslate" class="btn btn-soft" type="button">🔊 <span data-i18n="listen">Listen</span></button>
+        </div>
+      </article>
+
+      <article class="panel" aria-labelledby="docTitle">
+        <h3 id="docTitle">📄 Scan a family letter</h3>
+        <p class="panel-note">Document AI · <code>sarvam-vision-v1</code></p>
+        <p class="hint">Photo/PDF of a family letter or note → readable text you can listen to or translate.</p>
+        <label><span data-i18n="language">Language</span>
+          <select id="docLang">
+            <option value="te-IN">తెలుగు (Telugu)</option>
+            <option value="hi-IN">हिन्दी (Hindi)</option>
+            <option value="ta-IN">தமிழ் (Tamil)</option>
+            <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml-IN">മലയാളം (Malayalam)</option>
+            <option value="mr-IN">मराठी (Marathi)</option>
+            <option value="bn-IN">বাংলা (Bengali)</option>
+            <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+            <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
+            <option value="en-IN">English</option>
+          </select>
+        </label>
+        <label class="btn btn-soft file-btn">Choose scan / PDF
+          <input id="docFile" type="file" accept="image/*,.pdf" class="sr-only">
+        </label>
+        <p id="docStatus" class="hint" role="status"></p>
+        <button id="docBtn" class="btn btn-primary btn-block" type="button" disabled>Read with Document AI</button>
+        <div id="docOut" class="output" aria-live="polite"></div>
+        <div class="row wrap">
+          <button id="copyDoc" class="btn btn-soft" type="button" data-i18n="copy">Copy</button>
+          <button id="speakDoc" class="btn btn-soft" type="button">🔊 <span data-i18n="listen">Listen</span></button>
+        </div>
+      </article>
+
+      <article class="panel" aria-labelledby="agentTitle">
+        <h3 id="agentTitle">📞 Reminder call agent</h3>
+        <p class="panel-note">Sarvam Voice Agents · instant outbound call</p>
+        <p class="hint">When you cannot call, a Voice Agent can check in — only with their permission. Never asks for money or OTPs.</p>
+        <label><span data-i18n="forWhom">For whom?</span>
+          <select id="agentMember"></select>
+        </label>
+        <div class="row">
+          <label>Organisation ID<input id="agentOrg" autocomplete="off" placeholder="org_…"></label>
+          <label>Workspace ID<input id="agentWs" autocomplete="off" placeholder="ws_…"></label>
+        </div>
+        <div class="row">
+          <label>App ID<input id="agentApp" autocomplete="off"></label>
+          <label>Connection ID<input id="agentConn" autocomplete="off"></label>
+        </div>
+        <div class="row">
+          <label>Agent phone<input id="agentFrom" inputmode="tel" placeholder="+91…"></label>
+          <label>Family phone<input id="agentTo" inputmode="tel" placeholder="+91…"></label>
+        </div>
+        <label class="check"><input id="agentConsent" type="checkbox"> They agreed to receive a reminder/check-in call</label>
+        <label class="check"><input id="agentConfirm" type="checkbox"> I confirm: place this real call now</label>
+        <div class="row wrap">
+          <button id="agentBlueprint" class="btn btn-soft" type="button">Export blueprint</button>
+          <button id="agentPreview" class="btn btn-soft" type="button">Preview payload</button>
+          <button id="agentCall" class="btn btn-primary" type="button">Place reminder call</button>
+        </div>
+        <div id="agentOut" class="output" aria-live="polite"></div>
       </article>
     </div>
   </section>
@@ -192,8 +323,16 @@
         </label>
         <label><span data-i18n="language">Language</span>
           <select id="fLang">
-            <option value="te-IN">తెలుగు</option>
-            <option value="hi-IN">हिन्दी</option>
+            <option value="te-IN">తెలుగు (Telugu)</option>
+            <option value="hi-IN">हिन्दी (Hindi)</option>
+            <option value="ta-IN">தமிழ் (Tamil)</option>
+            <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml-IN">മലയാളം (Malayalam)</option>
+            <option value="mr-IN">मराठी (Marathi)</option>
+            <option value="bn-IN">বাংলা (Bengali)</option>
+            <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+            <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
             <option value="en-IN">English</option>
           </select>
         </label>
@@ -214,7 +353,7 @@
 <div id="settingsModal" class="modal-backdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <h2 id="settingsTitle" data-i18n="settings">Settings</h2>
-    <p data-i18n="keyHelp">Paste your Sarvam API key to enable live Sarvam 105B, Saaras and Bulbul. It is stored only in this browser (localStorage) and sent only to api.sarvam.ai.</p>
+    <p data-i18n="keyHelp">Paste your Sarvam API key to enable all 7 live Sarvam products. It is stored only in this browser (localStorage) and sent only to api.sarvam.ai.</p>
     <label>Sarvam API key
       <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk_…">
     </label>

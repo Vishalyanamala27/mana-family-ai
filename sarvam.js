@@ -1,7 +1,7 @@
 /*
  * Mana Family AI — Sarvam AI integrations.
  *
- * Three Sarvam products, real code paths, key supplied by the user at runtime
+ * Seven Sarvam products, real code paths, key supplied by the user at runtime
  * and kept only in browser localStorage (never committed to the repo):
  *
  *   1. Sarvam 105B  — POST https://api.sarvam.ai/v2/chat/completions
@@ -10,6 +10,12 @@
  *                     model "saaras:v4", mode "codemix"
  *   3. Bulbul       — POST https://api.sarvam.ai/text-to-speech
  *                     model "bulbul:v3", speaker priya / neha
+ *   4. Mayura       — POST https://api.sarvam.ai/translate, model "mayura:v1"
+ *   5. Dictate      — POST https://api.sarvam.ai/v2/dictate, model "dictate-v1"
+ *   6. Document AI  — POST https://api.sarvam.ai/doc-ai/v1/job/parse
+ *                     model "sarvam-vision-v1" (scan a family letter)
+ *   7. Voice Agents — POST https://apps.sarvam.ai/api/outbounds/v1/orgs/{org}/
+ *                     workspaces/{ws}/outbounds (consented reminder call)
  *
  * Every function resolves to { source: "sarvam" | "demo", ... } so the UI can
  * label demo fallbacks honestly when no key is saved or an API call fails.
@@ -32,7 +38,9 @@
   function hasKey() { return getKey().length > 8; }
 
   function langName(code) {
-    return { "te-IN": "Telugu", "hi-IN": "Hindi", "en-IN": "Indian English" }[code] || "Telugu";
+    return { "te-IN": "Telugu", "hi-IN": "Hindi", "ta-IN": "Tamil", "kn-IN": "Kannada",
+      "ml-IN": "Malayalam", "mr-IN": "Marathi", "bn-IN": "Bengali", "gu-IN": "Gujarati",
+      "pa-IN": "Punjabi", "or-IN": "Odia", "en-IN": "Indian English" }[code] || "Telugu";
   }
 
   async function readError(res) {
@@ -210,6 +218,160 @@
     });
   }
 
+
+  /* ------------------------------------------------------------------ */
+  /* 4) Mayura / Sarvam Translate — message between family languages     */
+  /* ------------------------------------------------------------------ */
+  async function translateMessage(text, sourceCode, targetCode) {
+    if (!hasKey()) {
+      var demo = global.ManaLogic
+        ? global.ManaLogic.fallbackStarter({ name: "Amma" }, String(targetCode).slice(0, 2), 0) : text;
+      return { source: "demo", text: demo, note: "No API key saved — demo greeting in target language" };
+    }
+    try {
+      var res = await fetch(API_BASE + "/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "api-subscription-key": getKey() },
+        body: JSON.stringify({
+          input: String(text || "").slice(0, 1000),
+          source_language_code: sourceCode || "en-IN",
+          target_language_code: targetCode || "te-IN",
+          model: "mayura:v1", mode: "modern-colloquial"
+        })
+      });
+      if (!res.ok) throw new Error(await readError(res));
+      var data = await res.json();
+      if (!data || !data.translated_text) throw new Error("Empty translation from Mayura");
+      return { source: "sarvam", text: data.translated_text };
+    } catch (err) {
+      return { source: "demo", text: text, note: String(err.message || err) };
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 5) Dictate — spoken message cleaned into ready-to-send text         */
+  /* ------------------------------------------------------------------ */
+  async function dictateVoiceNote(file, languageCode, vocabulary) {
+    if (!file) throw new Error("No audio file");
+    if (!hasKey()) {
+      return { source: "demo",
+        text: "అమ్మ, రేపు సాయంత్రం నీకు call చేస్తాను. నీ ఆరోగ్యం ఎలా ఉంది?",
+        note: "No API key saved — demo cleaned message" };
+    }
+    var form = new FormData();
+    form.append("file", file, file.name || "voice-note.webm");
+    form.append("model", "dictate-v1");
+    form.append("language_code", languageCode || "te-IN");
+    form.append("mode", "codemix");
+    if (vocabulary && vocabulary.length) form.append("vocabulary", JSON.stringify(vocabulary));
+    form.append("context", JSON.stringify({
+      text: "A short family check-in message to send on WhatsApp. Keep names exact, remove fillers and false starts."
+    }));
+    try {
+      var res = await fetch(API_BASE + "/v2/dictate", {
+        method: "POST", headers: { "api-subscription-key": getKey() }, body: form
+      });
+      if (!res.ok) throw new Error(await readError(res));
+      var data = await res.json();
+      var text = data && (data.text || data.transcript || data.cleaned_text ||
+        (data.data && (data.data.text || data.data.transcript)));
+      if (!text) throw new Error("Empty response from Dictate");
+      return { source: "sarvam", text: text };
+    } catch (err) {
+      return { source: "demo", text: "", note: String(err.message || err) };
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 6) Document AI — scan a family letter/note into readable text       */
+  /* ------------------------------------------------------------------ */
+  async function parseDocument(file, languageCode, onStatus) {
+    if (!file) throw new Error("No file chosen");
+    if (!hasKey()) {
+      return { source: "demo",
+        text: "ప్రియమైన అమ్మా, మేము బాగున్నాము. ఈ ఆదివారం call చేయండి. — మీ కుటుంబం",
+        note: "No API key saved — demo letter text" };
+    }
+    var form = new FormData();
+    form.append("file", file, file.name || "letter.jpg");
+    form.append("language", languageCode || "te-IN");
+    form.append("output_format", "md");
+    form.append("model", "sarvam-vision-v1");
+    form.append("content_type", "mixed");
+    var res = await fetch(API_BASE + "/doc-ai/v1/job/parse", {
+      method: "POST", headers: { "api-subscription-key": getKey() }, body: form
+    });
+    if (!res.ok) throw new Error(await readError(res));
+    var job = await res.json();
+    var jobId = job.job_id || job.id || (job.data && (job.data.job_id || job.data.id));
+    if (!jobId) throw new Error("Document AI did not return a job id");
+    if (onStatus) onStatus("Document AI job submitted…");
+    var status = "";
+    for (var attempt = 0; attempt < 60; attempt++) {
+      var sres = await fetch(API_BASE + "/doc-ai/v1/job/" + encodeURIComponent(jobId) + "/status",
+        { headers: { "api-subscription-key": getKey() } });
+      if (!sres.ok) throw new Error(await readError(sres));
+      var info = await sres.json();
+      status = String(info.status || info.state ||
+        (info.data && (info.data.status || info.data.state)) || "").toLowerCase();
+      if (onStatus) onStatus("Document AI status: " + (status || "processing") + "…");
+      if (["completed","complete","succeeded","success","done","finished"].indexOf(status) >= 0) break;
+      if (["failed","failure","error","cancelled","canceled"].indexOf(status) >= 0)
+        throw new Error(info.message || info.error || "Document AI job failed");
+      await new Promise(function (r) { setTimeout(r, 3000); });
+    }
+    if (["completed","complete","succeeded","success","done","finished"].indexOf(status) < 0)
+      throw new Error("Document AI job is still processing; try again shortly");
+    var rres = await fetch(API_BASE + "/doc-ai/v1/job/" + encodeURIComponent(jobId) + "/results",
+      { headers: { "api-subscription-key": getKey() } });
+    if (!rres.ok) throw new Error(await readError(rres));
+    var results = await rres.json();
+    var text = extractDocText(results);
+    return { source: "sarvam", text: text || JSON.stringify(results).slice(0, 2000), jobId: jobId };
+  }
+
+  function extractDocText(node) {
+    if (!node) return "";
+    if (typeof node === "string") return node;
+    if (Array.isArray(node)) return node.map(extractDocText).filter(Boolean).join("\n");
+    var keys = ["markdown", "text", "content", "output", "result", "pages", "data"];
+    for (var i = 0; i < keys.length; i++) {
+      if (node[keys[i]]) { var t = extractDocText(node[keys[i]]); if (t) return t; }
+    }
+    return "";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 7) Voice Agents — consented reminder/check-in instant call          */
+  /*    Only ever called after explicit consent + confirm in the UI.     */
+  /* ------------------------------------------------------------------ */
+  function voiceAgentBlueprint(member, languageCode) {
+    return {
+      name: "Mana Family AI reminder call",
+      purpose: "Gentle family check-in when the user cannot call themselves",
+      member: (member && member.name) || "",
+      language: langName(languageCode || (member && member.language) || "te-IN"),
+      script: "Namaste, this is a reminder call from your family. They were thinking of you and will call soon. How is your health today?",
+      rules: ["Only call with the family member's permission",
+              "Never ask for money, OTPs or bank details",
+              "End the call if they ask to stop"]
+    };
+  }
+
+  async function placeVoiceAgentCall(config, payload) {
+    if (!hasKey()) throw new Error("Save your Sarvam API key in Settings first");
+    var url = "https://apps.sarvam.ai/api/outbounds/v1/orgs/" +
+      encodeURIComponent(config.orgId) + "/workspaces/" +
+      encodeURIComponent(config.workspaceId) + "/outbounds";
+    var res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-API-Key": getKey() },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(await readError(res));
+    return res.json();
+  }
+
   global.ManaSarvam = {
     getKey: getKey,
     setKey: setKey,
@@ -217,6 +379,11 @@
     generateStarter: generateStarter,
     transcribeVoiceNote: transcribeVoiceNote,
     speak: speak,
-    speakerFor: speakerFor
+    speakerFor: speakerFor,
+    translateMessage: translateMessage,
+    dictateVoiceNote: dictateVoiceNote,
+    parseDocument: parseDocument,
+    voiceAgentBlueprint: voiceAgentBlueprint,
+    placeVoiceAgentCall: placeVoiceAgentCall
   };
 })(typeof window !== "undefined" ? window : globalThis);
