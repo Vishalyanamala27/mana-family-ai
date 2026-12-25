@@ -1,0 +1,167 @@
+/*
+ * Mana Family AI — pure logic helpers.
+ * No DOM, no network: unit-testable in Node and reusable in the browser.
+ */
+(function (global) {
+  "use strict";
+
+  var DAY_MS = 24 * 60 * 60 * 1000;
+
+  function normalizePhone(raw) {
+    var digits = String(raw || "").replace(/[^\d+]/g, "");
+    if (digits.indexOf("+") > 0) digits = digits.replace(/\+/g, "");
+    return digits;
+  }
+
+  function phoneDigits(raw) {
+    var d = normalizePhone(raw).replace(/\D/g, "");
+    // Indian numbers entered as 10 digits get the country code for wa.me.
+    if (d.length === 10) return "91" + d;
+    if (d.length === 11 && d.charAt(0) === "0") return "91" + d.slice(1);
+    return d;
+  }
+
+  function telLink(raw) {
+    var p = normalizePhone(raw);
+    return p ? "tel:" + p : "#";
+  }
+
+  function whatsappLink(raw, message) {
+    var d = phoneDigits(raw);
+    if (!d) return "#";
+    var url = "https://wa.me/" + d;
+    if (message) url += "?text=" + encodeURIComponent(message);
+    return url;
+  }
+
+  function startOfDay(ts) {
+    var d = new Date(ts);
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  }
+
+  function daysSince(ts, now) {
+    if (!ts) return null;
+    var diff = startOfDay(now || Date.now()) - startOfDay(ts);
+    return Math.max(0, Math.round(diff / DAY_MS));
+  }
+
+  function dueStatus(member, now) {
+    var every = Math.max(1, Number(member.callEveryDays) || 3);
+    var since = daysSince(member.lastCalledAt, now);
+    if (since === null) {
+      return { state: "never", daysSince: null, overdueBy: every, dueIn: 0 };
+    }
+    if (since >= every) {
+      return { state: "due", daysSince: since, overdueBy: since - every, dueIn: 0 };
+    }
+    return { state: "ok", daysSince: since, overdueBy: 0, dueIn: every - since };
+  }
+
+  function isDue(member, now) {
+    var s = dueStatus(member, now).state;
+    return s === "due" || s === "never";
+  }
+
+  function sortByUrgency(members, now) {
+    return members.slice().sort(function (a, b) {
+      var sa = dueStatus(a, now);
+      var sb = dueStatus(b, now);
+      var rank = { never: 0, due: 1, ok: 2 };
+      if (rank[sa.state] !== rank[sb.state]) return rank[sa.state] - rank[sb.state];
+      if (sb.overdueBy !== sa.overdueBy) return sb.overdueBy - sa.overdueBy;
+      return String(a.name).localeCompare(String(b.name));
+    });
+  }
+
+  function callStreak(callLog, now) {
+    if (!Array.isArray(callLog) || callLog.length === 0) return 0;
+    var days = {};
+    callLog.forEach(function (entry) {
+      if (entry && entry.at) days[startOfDay(entry.at)] = true;
+    });
+    var cursor = startOfDay(now || Date.now());
+    if (!days[cursor]) cursor -= DAY_MS; // streak survives until end of today
+    var streak = 0;
+    while (days[cursor]) {
+      streak += 1;
+      cursor -= DAY_MS;
+    }
+    return streak;
+  }
+
+  function callsThisWeek(callLog, now) {
+    var start = startOfDay(now || Date.now()) - 6 * DAY_MS;
+    return (callLog || []).filter(function (e) { return e && e.at >= start; }).length;
+  }
+
+  function validateMember(input) {
+    var errors = [];
+    var name = String((input && input.name) || "").trim();
+    var phone = normalizePhone(input && input.phone);
+    if (!name) errors.push("name");
+    if (phone.replace(/\D/g, "").length < 10) errors.push("phone");
+    var every = Number(input && input.callEveryDays);
+    if (!every || every < 1 || every > 60) errors.push("callEveryDays");
+    return { ok: errors.length === 0, errors: errors };
+  }
+
+  var STARTERS = {
+    en: [
+      "Hi {name}! I was just thinking of you. How has your week been — anything new at home?",
+      "Hello {name}, it's been a while since we spoke properly. What made you smile recently?",
+      "Hi {name}! I wanted to hear your voice today. How is your health, and are you eating well?",
+      "Namaste {name}. Tell me one small story from your day — I have time to listen.",
+      "Hi {name}, I miss our talks. Shall we catch up properly this evening?"
+    ],
+    te: [
+      "హాయ్ {name}! మీ గురించే ఆలోచిస్తున్నాను. ఈ వారం ఎలా గడిచింది? ఇంట్లో ఏమైనా కొత్త విశేషాలు ఉన్నాయా?",
+      "నమస్కారం {name}, చాలా రోజులైంది మనం సరిగ్గా మాట్లాడుకుని. ఇటీవల మిమ్మల్ని నవ్వించిన విషయం ఏంటి?",
+      "హాయ్ {name}! ఈరోజు మీ గొంతు వినాలనిపించింది. మీ ఆరోగ్యం ఎలా ఉంది? సరిగ్గా తింటున్నారా?",
+      "నమస్కారం {name}. మీ రోజు గురించి ఒక చిన్న కథ చెప్పండి — వినడానికి నాకు సమయం ఉంది.",
+      "హాయ్ {name}, మన మాటలు గుర్తొస్తున్నాయి. ఈ సాయంత్రం ప్రశాంతంగా మాట్లాడుకుందామా?"
+    ],
+    hi: [
+      "हाय {name}! बस आपके बारे में सोच रहा था। आपका हफ़्ता कैसा रहा — घर पर कुछ नया?",
+      "नमस्ते {name}, बहुत दिन हो गए ठीक से बात किए। हाल में आपको किस बात पर हँसी आई?",
+      "हाय {name}! आज आपकी आवाज़ सुनने का मन किया। आपकी तबीयत कैसी है, खाना ठीक से खा रहे हैं?",
+      "नमस्ते {name}। अपने दिन की एक छोटी-सी कहानी सुनाइए — मेरे पास सुनने का समय है।",
+      "हाय {name}, आपकी बातें याद आती हैं। क्या आज शाम आराम से बात करें?"
+    ]
+  };
+
+  function fallbackStarter(member, lang, seed) {
+    var list = STARTERS[lang] || STARTERS.en;
+    var idx = Math.abs(Number(seed) || 0) % list.length;
+    var name = (member && member.name) || "there";
+    return list[idx].replace(/\{name\}/g, name);
+  }
+
+  function initials(name) {
+    var parts = String(name || "?").trim().split(/\s+/);
+    var first = parts[0] ? parts[0].charAt(0) : "?";
+    var last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : "";
+    return (first + last).toUpperCase();
+  }
+
+  var api = {
+    DAY_MS: DAY_MS,
+    normalizePhone: normalizePhone,
+    phoneDigits: phoneDigits,
+    telLink: telLink,
+    whatsappLink: whatsappLink,
+    daysSince: daysSince,
+    dueStatus: dueStatus,
+    isDue: isDue,
+    sortByUrgency: sortByUrgency,
+    callStreak: callStreak,
+    callsThisWeek: callsThisWeek,
+    validateMember: validateMember,
+    fallbackStarter: fallbackStarter,
+    initials: initials,
+    STARTERS: STARTERS
+  };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  global.ManaLogic = api;
+})(typeof window !== "undefined" ? window : globalThis);

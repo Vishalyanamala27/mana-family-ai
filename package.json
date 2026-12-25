@@ -1,0 +1,1 @@
+{"description":"Mana Family AI — call family more, with Sarvam 105B, Saaras and Bulbul. Sarvam Year-End Hackathon, Track 6.","license":"MIT","name":"mana-family-ai","private":true,"scripts":{"start":"node server.js","test":"node --test tests/logic.test.js"},"version":"1.0.0"}
