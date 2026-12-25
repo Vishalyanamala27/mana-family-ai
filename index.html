@@ -3,236 +3,858 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mana Family AI — Call Family More</title>
-<meta name="description" content="Mana Family AI helps you call family more: gentle reminders, one-tap calls, and warm conversation starters in Telugu, Hindi and English, powered by Sarvam AI.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 18c0 14 12 26 26 26l4-8-11-5-4 4c-4-2-7-5-9-9l4-4-5-11z' fill='%23fff7ed'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<title>Anvaya Family AI — Call Family More</title>
+<meta name="description" content="Anvaya Family AI helps you call family on time: due reminders, one-tap calls, warm starters in 10 Indian languages, powered by 7 Sarvam products.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b45309'/%3E%3Cpath d='M20 18c0 14 12 26 26 26l4-8-11-5-4 4c-4-2-7-5-9-9l4-4-5-11z' fill='%23fff7ed'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff7ed;color:#431407;line-height:1.55}
+.skip-link{position:absolute;left:-999px}.skip-link:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:20}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.topbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1.2rem;background:#7c2d12;color:#fff7ed;z-index:5}
+.brand{display:flex;gap:.7rem;align-items:center}.brand small{display:block;opacity:.85}
+.brand-mark{font-size:1.6rem;background:#fff7ed;color:#7c2d12;border-radius:12px;padding:.15rem .55rem}
+.topbar-actions{display:flex;gap:.6rem;align-items:center}
+main{max-width:1150px;margin:0 auto;padding:1.2rem}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:1.2rem;align-items:center;padding:1.6rem;background:linear-gradient(135deg,#ffedd5,#fef3c7);border-radius:20px}
+.eyebrow{font-weight:700;color:#9a3412;text-transform:uppercase;font-size:.78rem;letter-spacing:.04em}
+h1{font-size:2.2rem;line-height:1.15;margin:.4rem 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.stat{background:#fff;border-radius:14px;padding:1rem;text-align:center;box-shadow:0 2px 10px rgba(124,45,18,.12)}
+.stat strong{display:block;font-size:1.7rem;color:#9a3412}
+.due-banner{margin:1rem 0;padding:.9rem 1.1rem;background:#fee2e2;border:1px solid #fca5a5;border-radius:14px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.section-tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.member-grid,.studio-grid,.how-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:1rem}
+.card,.panel,.how-grid div{background:#fff;border-radius:16px;padding:1.1rem;box-shadow:0 2px 12px rgba(124,45,18,.10)}
+.card.status-overdue,.card.status-never{outline:2px solid #f87171}
+.card.status-due{outline:2px solid #fbbf24}
+.card-head{display:flex;justify-content:space-between;gap:.8rem;align-items:start}
+.card h3,.panel h3{margin:.1rem 0}
+.badge{border-radius:999px;padding:.2rem .6rem;font-size:.8rem;font-weight:700;white-space:nowrap}
+.badge-overdue,.badge-never{background:#fee2e2;color:#991b1b}.badge-due{background:#fef3c7;color:#92400e}.badge-ok{background:#dcfce7;color:#166534}
+.notes{background:#fff7ed;border-radius:10px;padding:.5rem .7rem}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.55rem 1rem;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn-primary{background:#c2410c;color:#fff}.btn-primary:hover{background:#9a3412}
+.btn-soft{background:#ffedd5;color:#7c2d12}.btn-ghost{background:transparent;color:inherit;border:1px solid #fdba74}
+.topbar .btn-ghost{color:#fff7ed;border-color:#fdba74}
+.btn-block{width:100%;margin-top:.7rem}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:.7rem}.row>*{flex:1}.row.wrap{flex-wrap:wrap;margin-top:.7rem}.row.wrap>*{flex:0 1 auto}.row.end{justify-content:flex-end;margin-top:1rem}
+label{display:block;font-weight:600;margin:.6rem 0}label.check{font-weight:500}
+input,select,textarea{width:100%;margin-top:.3rem;padding:.6rem;border:1px solid #fdba74;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:3px solid #fb923c;outline-offset:2px}
+.search input{min-width:220px}
+.output{margin-top:.8rem;background:#fff7ed;border-radius:12px;padding:.7rem;white-space:pre-wrap;word-break:break-word}
+.output:empty{display:none}.output p{margin:.4rem 0 0}
+.tag{font-size:.72rem;font-weight:800;border-radius:999px;padding:.15rem .55rem}
+.tag-live{background:#dcfce7;color:#166534}.tag-demo{background:#e0e7ff;color:#3730a3}
+.pill{border-radius:999px;padding:.25rem .7rem;font-weight:700;font-size:.85rem}
+.pill-demo{background:#e0e7ff;color:#3730a3}.pill-live{background:#dcfce7;color:#166534}
+.hint{color:#7c4a2d;font-size:.92rem}.panel-note{color:#9a3412;font-weight:600;font-size:.9rem}
+.file-btn{cursor:pointer;text-align:center}
+.modal-backdrop{position:fixed;inset:0;background:rgba(67,20,7,.55);display:grid;place-items:center;z-index:10;padding:1rem}
+.modal{background:#fff;border-radius:18px;padding:1.4rem;max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.error{color:#b91c1c;font-weight:700}
+.toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:#431407;color:#fff7ed;padding:.7rem 1.2rem;border-radius:999px;z-index:15}
+footer{max-width:1150px;margin:0 auto;padding:1.2rem;color:#7c4a2d}
+@media(max-width:760px){.hero{grid-template-columns:1fr}h1{font-size:1.7rem}.row{flex-direction:column}}
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#family">Skip to family list</a>
-
 <header class="topbar">
-  <div class="brand">
-    <span class="brand-mark" aria-hidden="true">☎</span>
-    <div>
-      <strong>Mana Family AI</strong>
-      <small data-i18n="tagline">Call family more, with love</small>
-    </div>
-  </div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">☎</span>
+    <div><strong>Anvaya Family AI</strong><small>Call family on time, with love</small></div></div>
   <div class="topbar-actions">
     <span id="modePill" class="pill pill-demo" role="status">Demo mode</span>
-    <label class="lang-switch">
-      <span class="sr-only">Interface language</span>
-      <select id="uiLang" aria-label="Interface language">
-        <option value="en">English</option>
-        <option value="te">తెలుగు</option>
-        <option value="hi">हिन्दी</option>
-      </select>
-    </label>
-    <button id="openSettings" class="btn btn-ghost" type="button">⚙ <span data-i18n="settings">Settings</span></button>
+    <button id="openSettings" class="btn btn-ghost" type="button">⚙ Settings</button>
   </div>
 </header>
-
 <main>
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-copy">
-      <p class="eyebrow">Sarvam Year-End Hackathon · Track 6 · Call Family More</p>
-      <h1 id="heroTitle" data-i18n="heroTitle">A small call can make their whole day.</h1>
-      <p data-i18n="heroBody">Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in Telugu, Hindi or English — powered by Sarvam 105B, Saaras and Bulbul.</p>
+      <p class="eyebrow">Sarvam Year-End Hackathon · Call Family More · Team Anvaya</p>
+      <h1 id="heroTitle">Don't forget family. Call on time.</h1>
+      <p>Anvaya Family AI remembers who you meant to call, nudges you when someone is due, and helps you start the conversation in their language. Simple core, with 7 useful Sarvam products as optional tools.</p>
       <div class="hero-actions">
-        <button id="heroAdd" class="btn btn-primary" type="button">+ <span data-i18n="addMember">Add family member</span></button>
-        <a class="btn btn-soft" href="#ai-studio" data-i18n="tryAi">Try the AI studio</a>
+        <button id="heroAdd" class="btn btn-primary" type="button">+ Add family member</button>
+        <a class="btn btn-soft" href="#ai-studio">Try the AI tools</a>
       </div>
     </div>
     <div class="stats" role="list" aria-label="Your calling summary">
-      <div class="stat" role="listitem"><strong id="statDue">0</strong><span data-i18n="statDue">due for a call</span></div>
-      <div class="stat" role="listitem"><strong id="statStreak">0</strong><span data-i18n="statStreak">day streak</span></div>
-      <div class="stat" role="listitem"><strong id="statWeek">0</strong><span data-i18n="statWeek">calls this week</span></div>
-      <div class="stat" role="listitem"><strong id="statMembers">0</strong><span data-i18n="statMembers">family members</span></div>
+      <div class="stat" role="listitem"><strong id="statDue">0</strong><span>due for a call</span></div>
+      <div class="stat" role="listitem"><strong id="statStreak">0</strong><span>day streak</span></div>
+      <div class="stat" role="listitem"><strong id="statWeek">0</strong><span>calls this week</span></div>
+      <div class="stat" role="listitem"><strong id="statMembers">0</strong><span>family members</span></div>
     </div>
   </section>
-
   <div id="dueBanner" class="due-banner" hidden></div>
 
   <section id="family" aria-labelledby="familyTitle">
-    <div class="section-head">
-      <h2 id="familyTitle" data-i18n="familyTitle">Your family circle</h2>
+    <div class="section-head"><h2 id="familyTitle">Your family circle</h2>
       <div class="section-tools">
-        <label class="search">
-          <span class="sr-only">Search family</span>
-          <input id="searchInput" type="search" placeholder="Search name or relation…" autocomplete="off">
-        </label>
-        <button id="resetDemo" class="btn btn-ghost" type="button" data-i18n="resetDemo">Reset demo data</button>
-        <button id="addMember" class="btn btn-primary" type="button">+ <span data-i18n="addMember">Add family member</span></button>
-      </div>
-    </div>
+        <label class="search"><span class="sr-only">Search family</span>
+          <input id="searchInput" type="search" placeholder="Search name or relation…" autocomplete="off"></label>
+        <button id="resetDemo" class="btn btn-ghost" type="button">Reset demo data</button>
+        <button id="addMember" class="btn btn-primary" type="button">+ Add family member</button>
+      </div></div>
     <div id="memberGrid" class="member-grid"></div>
-    <p id="emptyState" class="empty" hidden data-i18n="emptyState">No family members yet. Add your first loved one to begin.</p>
+    <p id="emptyState" class="empty" hidden>No family members yet. Add your first loved one to begin.</p>
   </section>
 
   <section id="ai-studio" aria-labelledby="aiTitle">
-    <div class="section-head">
-      <h2 id="aiTitle" data-i18n="aiTitle">AI studio</h2>
-      <p class="section-note" data-i18n="aiNote">Works in demo mode without a key. Add your Sarvam API key in Settings for live Sarvam 105B, Saaras and Bulbul.</p>
-    </div>
-
+    <div class="section-head"><h2 id="aiTitle">AI tools</h2>
+      <p class="section-note">Demo mode works without a key. API credits are used only when you save a key and click a tool.</p></div>
     <div class="studio-grid">
-      <article class="panel" aria-labelledby="starterTitle">
-        <h3 id="starterTitle">💬 <span data-i18n="starterTitle">Conversation starter</span></h3>
+      <article class="panel"><h3>💬 Conversation starter</h3>
         <p class="panel-note">Sarvam 105B · <code>sarvam-105b-conversations</code></p>
-        <label><span data-i18n="forWhom">For whom?</span>
-          <select id="starterMember"></select>
-        </label>
-        <div class="row">
-          <label><span data-i18n="language">Language</span>
-            <select id="starterLang">
-              <option value="te-IN">తెలుగు (Telugu)</option>
-              <option value="hi-IN">हिन्दी (Hindi)</option>
-              <option value="en-IN">English</option>
-            </select>
-          </label>
-          <label><span data-i18n="tone">Tone</span>
-            <select id="starterTone">
-              <option value="warm">Warm</option>
-              <option value="cheerful">Cheerful</option>
-              <option value="caring">Caring</option>
-              <option value="nostalgic">Nostalgic</option>
-            </select>
-          </label>
-        </div>
-        <button id="genStarter" class="btn btn-primary btn-block" type="button" data-i18n="generate">Generate starter</button>
+        <label>For whom?<select id="starterMember"></select></label>
+        <div class="row"><label>Language<select id="starterLang"></select></label>
+          <label>Tone<select id="starterTone"><option value="warm">Warm</option><option value="cheerful">Cheerful</option><option value="caring">Caring</option><option value="nostalgic">Nostalgic</option></select></label></div>
+        <button id="genStarter" class="btn btn-primary btn-block" type="button">Generate starter (105B)</button>
         <div id="starterOut" class="output" aria-live="polite"></div>
         <div class="row wrap">
-          <button id="copyStarter" class="btn btn-soft" type="button" data-i18n="copy">Copy</button>
+          <button id="copyStarter" class="btn btn-soft" type="button">Copy</button>
           <a id="waStarter" class="btn btn-soft" href="#" target="_blank" rel="noopener">WhatsApp</a>
-          <button id="speakStarter" class="btn btn-soft" type="button">🔊 <span data-i18n="listen">Listen</span></button>
-        </div>
-      </article>
+          <button id="speakStarter" class="btn btn-soft" type="button">🔊 Listen</button>
+        </div></article>
 
-      <article class="panel" aria-labelledby="voiceTitle">
-        <h3 id="voiceTitle">🎙 <span data-i18n="voiceTitle">Voice note → text</span></h3>
-        <p class="panel-note">Saaras · <code>saaras:v4</code> · codemix</p>
-        <label><span data-i18n="language">Language</span>
-          <select id="voiceLang">
-            <option value="te-IN">తెలుగు (Telugu)</option>
-            <option value="hi-IN">हिन्दी (Hindi)</option>
-            <option value="en-IN">English</option>
-          </select>
-        </label>
+      <article class="panel"><h3>🎙 Voice note → text</h3>
+        <p class="panel-note">Saaras <code>saaras:v4</code> · Dictate <code>dictate-v1</code></p>
+        <label>Language<select id="voiceLang"></select></label>
         <div class="row wrap">
-          <button id="recordBtn" class="btn btn-primary" type="button">● <span data-i18n="record">Record</span></button>
-          <label class="btn btn-soft file-btn">
-            <span data-i18n="uploadAudio">Upload audio</span>
-            <input id="audioFile" type="file" accept="audio/*" class="sr-only">
-          </label>
+          <button id="recordBtn" class="btn btn-primary" type="button">● Record</button>
+          <label class="btn btn-soft file-btn">Upload audio<input id="audioFile" type="file" accept="audio/*" class="sr-only"></label>
         </div>
         <p id="recordStatus" class="hint" role="status"></p>
         <audio id="voicePreview" controls hidden></audio>
-        <button id="transcribeBtn" class="btn btn-primary btn-block" type="button" disabled data-i18n="transcribe">Transcribe with Saaras</button>
-        <div id="transcriptOut" class="output" aria-live="polite"></div>
         <div class="row wrap">
-          <button id="copyTranscript" class="btn btn-soft" type="button" data-i18n="copy">Copy</button>
-          <button id="speakTranscript" class="btn btn-soft" type="button">🔊 <span data-i18n="listen">Listen</span></button>
+          <button id="transcribeBtn" class="btn btn-primary" type="button" disabled>Transcribe (Saaras)</button>
+          <button id="dictateBtn" class="btn btn-soft" type="button" disabled>Clean message (Dictate)</button>
         </div>
-      </article>
+        <div id="transcriptOut" class="output" aria-live="polite"></div>
+        <div class="row wrap"><button id="copyTranscript" class="btn btn-soft" type="button">Copy</button>
+          <button id="speakTranscript" class="btn btn-soft" type="button">🔊 Listen</button></div></article>
 
-      <article class="panel" aria-labelledby="speakTitle">
-        <h3 id="speakTitle">🔊 <span data-i18n="speakTitle">Hear it aloud</span></h3>
-        <p class="panel-note">Bulbul · <code>bulbul:v3</code> · priya / neha</p>
-        <label><span data-i18n="message">Message</span>
-          <textarea id="speakText" rows="4" maxlength="2400">అమ్మ, నేను ఈ వారం ఊరికి వస్తున్నాను. మీ ఆరోగ్యం ఎలా ఉంది?</textarea>
-        </label>
-        <label><span data-i18n="language">Language</span>
-          <select id="speakLang">
-            <option value="te-IN">తెలుగు (Telugu) · neha</option>
-            <option value="hi-IN">हिन्दी (Hindi) · priya</option>
-            <option value="en-IN">English · priya</option>
-          </select>
-        </label>
-        <button id="speakBtn" class="btn btn-primary btn-block" type="button" data-i18n="speak">Speak with Bulbul</button>
-        <p id="speakStatus" class="hint" role="status"></p>
-      </article>
+      <article class="panel"><h3>🌐 Translate message</h3>
+        <p class="panel-note">Mayura / Sarvam Translate · <code>mayura:v1</code></p>
+        <label>Message<textarea id="translateText" rows="3">Amma, I will call you tomorrow evening. How is your health?</textarea></label>
+        <div class="row"><label>From<select id="translateFrom"></select></label>
+          <label>To<select id="translateTo"></select></label></div>
+        <button id="translateBtn" class="btn btn-primary btn-block" type="button">Translate</button>
+        <div id="translateOut" class="output" aria-live="polite"></div>
+        <div class="row wrap"><button id="copyTranslate" class="btn btn-soft" type="button">Copy</button>
+          <button id="speakTranslate" class="btn btn-soft" type="button">🔊 Listen</button></div></article>
+
+      <article class="panel"><h3>🔊 Hear it aloud</h3>
+        <p class="panel-note">Bulbul · <code>bulbul:v3</code></p>
+        <label>Message<textarea id="speakText" rows="3" maxlength="2400">అమ్మ, నేను ఈ వారం ఊరికి వస్తున్నాను. మీ ఆరోగ్యం ఎలా ఉంది?</textarea></label>
+        <label>Language<select id="speakLang"></select></label>
+        <button id="speakBtn" class="btn btn-primary btn-block" type="button">Speak with Bulbul</button>
+        <p id="speakStatus" class="hint" role="status"></p></article>
+
+      <article class="panel"><h3>📄 Scan a family letter</h3>
+        <p class="panel-note">Document AI · <code>sarvam-vision-v1</code></p>
+        <p class="hint">Photo/PDF of a family letter or note → readable text you can read aloud or translate.</p>
+        <label>Language<select id="docLang"></select></label>
+        <label class="btn btn-soft file-btn">Choose scan / PDF<input id="docFile" type="file" accept="image/*,.pdf" class="sr-only"></label>
+        <p id="docStatus" class="hint" role="status"></p>
+        <button id="docBtn" class="btn btn-primary btn-block" type="button" disabled>Read with Document AI</button>
+        <div id="docOut" class="output" aria-live="polite"></div>
+        <div class="row wrap"><button id="copyDoc" class="btn btn-soft" type="button">Copy</button>
+          <button id="speakDoc" class="btn btn-soft" type="button">🔊 Listen</button></div></article>
+
+      <article class="panel"><h3>📞 Reminder call agent</h3>
+        <p class="panel-note">Sarvam Voice Agents · instant outbound call</p>
+        <p class="hint">When you cannot call, a Voice Agent can check in — only with their permission.</p>
+        <label>For whom?<select id="agentMember"></select></label>
+        <div class="row"><label>Organisation ID<input id="agentOrg" autocomplete="off" placeholder="org_…"></label>
+          <label>Workspace ID<input id="agentWorkspace" autocomplete="off" placeholder="workspace_…"></label></div>
+        <div class="row"><label>App ID<input id="agentApp" autocomplete="off" placeholder="app_…"></label>
+          <label>App version<input id="agentVersion" type="number" min="1" value="1"></label></div>
+        <div class="row"><label>Connection ID<input id="agentConnection" autocomplete="off" placeholder="connection_…"></label>
+          <label>Agent phone<input id="agentPhone" inputmode="tel" placeholder="+91…"></label></div>
+        <label>Family member phone<input id="agentUserPhone" inputmode="tel" placeholder="+91…"></label>
+        <label>Webhook URL (optional)<input id="agentWebhook" inputmode="url" placeholder="https://…"></label>
+        <label class="check"><input id="agentConsent" type="checkbox"> They agreed to receive a reminder/check-in call</label>
+        <label class="check"><input id="agentConfirm" type="checkbox"> I confirm: place this real call now</label>
+        <div class="row wrap">
+          <button id="agentBlueprint" class="btn btn-soft" type="button">Export blueprint</button>
+          <button id="agentPreview" class="btn btn-soft" type="button">Preview payload</button>
+          <button id="agentCall" class="btn btn-primary" type="button">Place reminder call</button>
+        </div>
+        <div id="agentOut" class="output" aria-live="polite"></div></article>
+
     </div>
   </section>
 
-  <section class="how" aria-labelledby="howTitle">
-    <h2 id="howTitle" data-i18n="howTitle">How it helps you call more</h2>
+  <section class="how" aria-labelledby="howTitle"><h2 id="howTitle">How it helps you call more</h2>
     <div class="how-grid">
-      <div><strong>1 · Remember</strong><p data-i18n="how1">Add family once, choose how often you want to call each person.</p></div>
-      <div><strong>2 · Nudge</strong><p data-i18n="how2">Due calls rise to the top with a gentle reminder and a streak to protect.</p></div>
-      <div><strong>3 · Start</strong><p data-i18n="how3">Sarvam 105B drafts a warm opener in their language when words feel hard.</p></div>
-      <div><strong>4 · Talk</strong><p data-i18n="how4">One tap to call or WhatsApp. Saaras transcribes voice notes, Bulbul speaks messages aloud.</p></div>
-    </div>
-  </section>
+      <div><strong>1 · Remember</strong><p>Add family once, choose how often to call each person.</p></div>
+      <div><strong>2 · Nudge</strong><p>Due calls rise to the top with a gentle reminder and streak.</p></div>
+      <div><strong>3 · Start</strong><p>Sarvam 105B drafts a warm opener in their language.</p></div>
+      <div><strong>4 · Talk</strong><p>One tap to call or WhatsApp. Voice becomes text, text becomes voice.</p></div>
+    </div></section>
 </main>
-
 <footer>
-  <p>Mana Family AI · Built for the Sarvam Year-End Hackathon, Track 6 — Call Family More.</p>
-  <p class="hint" data-i18n="privacyNote">Your family list and API key stay in this browser's localStorage. Nothing is uploaded except the text/audio you send to Sarvam APIs.</p>
+  <p>Anvaya Family AI · Rohith Yalla · Team Anvaya · Sarvam Year-End Hackathon — Call Family More.</p>
+  <p class="hint">Family list and API key stay in this browser's localStorage. Nothing is uploaded except text/audio/files you send to Sarvam APIs.</p>
 </footer>
 
-<!-- Add / edit member -->
 <div id="memberModal" class="modal-backdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
     <h2 id="memberModalTitle">Add family member</h2>
     <form id="memberForm" novalidate>
       <input type="hidden" id="fId">
-      <label><span data-i18n="name">Name</span> *
-        <input id="fName" required autocomplete="name" placeholder="e.g. Amma">
-      </label>
-      <label><span data-i18n="relation">Relation</span>
-        <input id="fRelation" placeholder="e.g. Mother, Grandfather, Sister">
-      </label>
-      <label><span data-i18n="phone">Phone (with country code)</span> *
-        <input id="fPhone" required inputmode="tel" autocomplete="tel" placeholder="+91 98XXXXXXXX">
-      </label>
-      <div class="row">
-        <label><span data-i18n="callEvery">Call every (days)</span>
-          <input id="fEvery" type="number" min="1" max="60" value="3" required>
-        </label>
-        <label><span data-i18n="language">Language</span>
-          <select id="fLang">
-            <option value="te-IN">తెలుగు</option>
-            <option value="hi-IN">हिन्दी</option>
-            <option value="en-IN">English</option>
-          </select>
-        </label>
-      </div>
-      <label><span data-i18n="notes">Notes (favourite topics, health, festivals…)</span>
-        <textarea id="fNotes" rows="2" placeholder="Loves garden updates; ask about knee pain"></textarea>
-      </label>
+      <label>Name *<input id="fName" required autocomplete="name" placeholder="e.g. Amma"></label>
+      <label>Relation<input id="fRelation" placeholder="e.g. Mother, Grandfather, Sister"></label>
+      <label>Phone (with country code) *<input id="fPhone" required inputmode="tel" placeholder="+91 98XXXXXXXX"></label>
+      <div class="row"><label>Call every (days)<input id="fEvery" type="number" min="1" max="60" value="3" required></label>
+        <label>Language<select id="fLang"></select></label></div>
+      <label>Notes<textarea id="fNotes" rows="2" placeholder="Loves garden updates; ask about knee pain"></textarea></label>
       <p id="formError" class="error" role="alert" hidden></p>
-      <div class="row end">
-        <button class="btn btn-ghost" type="button" id="cancelMember" data-i18n="cancel">Cancel</button>
-        <button class="btn btn-primary" type="submit" data-i18n="save">Save</button>
-      </div>
-    </form>
-  </div>
-</div>
+      <div class="row end"><button class="btn btn-ghost" type="button" id="cancelMember">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save</button></div>
+    </form></div></div>
 
-<!-- Settings -->
 <div id="settingsModal" class="modal-backdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <h2 id="settingsTitle" data-i18n="settings">Settings</h2>
-    <p data-i18n="keyHelp">Paste your Sarvam API key to enable live Sarvam 105B, Saaras and Bulbul. It is stored only in this browser (localStorage) and sent only to api.sarvam.ai.</p>
-    <label>Sarvam API key
-      <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk_…">
-    </label>
+    <h2 id="settingsTitle">Settings</h2>
+    <p>Paste your Sarvam API key for live tools. Stored only in this browser (localStorage), sent only to Sarvam APIs. Credits are used only when you click a tool.</p>
+    <label>Sarvam API key<input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk_…"></label>
     <p id="keyStatus" class="hint" role="status"></p>
-    <div class="row wrap">
-      <button id="saveKey" class="btn btn-primary" type="button" data-i18n="saveKey">Save key</button>
-      <button id="clearKey" class="btn btn-ghost" type="button" data-i18n="clearKey">Remove key</button>
-      <button id="closeSettings" class="btn btn-soft" type="button" data-i18n="close">Close</button>
-    </div>
-    <hr>
-    <p class="hint">Get a key from Sarvam Indus (dashboard): <a href="https://indus.sarvam.ai/key-management" target="_blank" rel="noopener">indus.sarvam.ai/key-management</a>. Never commit a real key to GitHub.</p>
-  </div>
-</div>
-
+    <div class="row wrap"><button id="saveKey" class="btn btn-primary" type="button">Save key</button>
+      <button id="clearKey" class="btn btn-ghost" type="button">Remove key</button>
+      <button id="closeSettings" class="btn btn-soft" type="button">Close</button></div>
+    <hr><p class="hint">Get a key from Sarvam Indus: <a href="https://indus.sarvam.ai/key-management" target="_blank" rel="noopener">indus.sarvam.ai/key-management</a>. Never commit a real key.</p>
+  </div></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+/* Anvaya Family AI pure logic — DOM-free, unit-tested. Browser + Node. */
+(function (root) {
+  "use strict";
+  var LANGUAGES = [
+    { code: "te-IN", name: "Telugu", native: "తెలుగు" },
+    { code: "hi-IN", name: "Hindi", native: "हिन्दी" },
+    { code: "ta-IN", name: "Tamil", native: "தமிழ்" },
+    { code: "kn-IN", name: "Kannada", native: "ಕನ್ನಡ" },
+    { code: "ml-IN", name: "Malayalam", native: "മലയാളം" },
+    { code: "mr-IN", name: "Marathi", native: "मराठी" },
+    { code: "bn-IN", name: "Bengali", native: "বাংলা" },
+    { code: "gu-IN", name: "Gujarati", native: "ગુજરાતી" },
+    { code: "pa-IN", name: "Punjabi", native: "ਪੰਜਾਬੀ" },
+    { code: "od-IN", name: "Odia", native: "ଓଡ଼ିଆ" },
+    { code: "en-IN", name: "English", native: "English" }
+  ];
+  function langByCode(code) {
+    return LANGUAGES.find(function (l) { return l.code === code; }) || LANGUAGES[10];
+  }
+  var STARTERS = {
+    "te-IN": "నమస్కారం {name}, ఎలా ఉన్నారు? చాలా రోజులైంది మాట్లాడి. మీ ఆరోగ్యం ఎలా ఉంది? ఈ వారం ఏం చేస్తున్నారు?",
+    "hi-IN": "नमस्ते {name}, आप कैसे हैं? बहुत दिन हो गए बात किए। आपकी तबीयत कैसी है? इस हफ़्ते क्या चल रहा है?",
+    "ta-IN": "வணக்கம் {name}, எப்படி இருக்கிறீர்கள்? பேசி நாட்களாகிவிட்டது. உடல்நலம் எப்படி இருக்கிறது? இந்த வாரம் என்ன செய்கிறீர்கள்?",
+    "kn-IN": "ನಮಸ್ಕಾರ {name}, ಹೇಗಿದ್ದೀರಿ? ಮಾತನಾಡಿ ತುಂಬಾ ದಿನಗಳಾದವು. ಆರೋಗ್ಯ ಹೇಗಿದೆ? ಈ ವಾರ ಏನು ಮಾಡುತ್ತಿದ್ದೀರಿ?",
+    "ml-IN": "നമസ്കാരം {name}, സുഖമാണോ? സംസാരിച്ചിട്ട് ദിവസങ്ങളായി. ആരോഗ്യം എങ്ങനെയുണ്ട്? ഈ ആഴ്ച എന്തൊക്കെയുണ്ട്?",
+    "mr-IN": "नमस्कार {name}, कसे आहात? बोलून खूप दिवस झाले. तब्येत कशी आहे? या आठवड्यात काय चाललंय?",
+    "bn-IN": "নমস্কার {name}, কেমন আছেন? অনেকদিন কথা হয়নি। শরীর কেমন আছে? এই সপ্তাহে কী চলছে?",
+    "gu-IN": "નમસ્તે {name}, કેમ છો? વાત કર્યે ઘણા દિવસ થયા. તબિયત કેમ છે? આ અઠવાડિયે શું ચાલે છે?",
+    "pa-IN": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ {name}, ਕਿਵੇਂ ਹੋ? ਗੱਲ ਕੀਤਿਆਂ ਬਹੁਤ ਦਿਨ ਹੋ ਗਏ। ਸਿਹਤ ਕਿਵੇਂ ਹੈ? ਇਸ ਹਫ਼ਤੇ ਕੀ ਚੱਲ ਰਿਹਾ ਹੈ?",
+    "od-IN": "ନମସ୍କାର {name}, କେମିତି ଅଛନ୍ତି? କଥା ହେବାକୁ ବହୁତ ଦିନ ହେଲା। ଶରୀର କେମିତି ଅଛି? ଏହି ସପ୍ତାହରେ କ'ଣ ଚାଲିଛି?",
+    "en-IN": "Hi {name}, how are you? It has been a while since we spoke. How is your health? What have you been up to this week?"
+  };
+  function fallbackStarter(member, code) {
+    var t = STARTERS[code] || STARTERS["en-IN"];
+    var text = t.replace("{name}", (member && member.name) || "family");
+    if (member && member.notes) text += " (" + member.notes + ")";
+    return text;
+  }
+  function clean(v) { return String(v == null ? "" : v).trim(); }
+  function normalizePhone(phone) {
+    var p = clean(phone).replace(/[\s()-]/g, "");
+    if (/^\d{10}$/.test(p)) p = "+91" + p;
+    return p;
+  }
+  function isValidPhone(phone) { return /^\+[1-9]\d{7,14}$/.test(normalizePhone(phone)); }
+  function telLink(phone) { return "tel:" + normalizePhone(phone); }
+  function whatsappLink(phone, text) {
+    return "https://wa.me/" + normalizePhone(phone).replace("+", "") +
+      (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+  function validateMember(m) {
+    var errors = [];
+    if (!m || !clean(m.name)) errors.push("Name is required");
+    if (!m || !isValidPhone(m.phone)) errors.push("Phone with country code is required, e.g. +91…");
+    var every = Number(m && m.callEveryDays);
+    if (!Number.isInteger(every) || every < 1 || every > 60) errors.push("Call every must be 1–60 days");
+    return errors;
+  }
+  function dayStart(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+  function daysBetween(a, b) { return Math.round((dayStart(b) - dayStart(a)) / 86400000); }
+  /* status: never | overdue | due | ok ; dueInDays negative = overdue by */
+  function dueStatus(member, today) {
+    today = today || new Date();
+    if (!member.lastCalledAt) return { status: "never", dueInDays: -999, label: "Never called" };
+    var since = daysBetween(member.lastCalledAt, today);
+    var dueIn = Number(member.callEveryDays || 3) - since;
+    if (dueIn < 0) return { status: "overdue", dueInDays: dueIn, label: "Overdue by " + (-dueIn) + "d" };
+    if (dueIn === 0) return { status: "due", dueInDays: 0, label: "Call today" };
+    return { status: "ok", dueInDays: dueIn, label: "Due in " + dueIn + "d" };
+  }
+  function urgency(member, today) {
+    var d = dueStatus(member, today);
+    if (d.status === "never") return 1000;
+    return -d.dueInDays; /* more overdue = higher */
+  }
+  function sortByUrgency(members, today) {
+    return members.slice().sort(function (a, b) {
+      return urgency(b, today) - urgency(a, today) || clean(a.name).localeCompare(clean(b.name));
+    });
+  }
+  function streakAndWeek(callLog, today) {
+    today = today || new Date();
+    var days = {};
+    (callLog || []).forEach(function (c) { days[dayStart(c.at).toISOString()] = true; });
+    var streak = 0, cursor = dayStart(today);
+    if (!days[cursor.toISOString()]) cursor = new Date(cursor.getTime() - 86400000);
+    while (days[cursor.toISOString()]) { streak++; cursor = new Date(cursor.getTime() - 86400000); }
+    var weekAgo = dayStart(today).getTime() - 6 * 86400000;
+    var week = (callLog || []).filter(function (c) { return new Date(c.at).getTime() >= weekAgo; }).length;
+    return { streak: streak, callsThisWeek: week };
+  }
+  /* Voice Agents reminder/check-in call */
+  function voiceAgentBlueprint(input) {
+    input = input || {};
+    var language = langByCode(input.language || "te-IN");
+    var member = clean(input.member) || "family member";
+    return {
+      product: "Sarvam Voice Agents",
+      agentName: "Anvaya Family Check-in Caller",
+      purpose: "Gently remind/check in with " + member + " in " + language.name +
+        " when a family call is due, and encourage a real family conversation.",
+      language: { code: language.code, name: language.name, native: language.native },
+      member: member,
+      openingMessage: clean(input.message) || fallbackStarter({ name: member }, language.code),
+      conversationFlow: [
+        "Greet warmly in the family member's language and say who asked for the check-in",
+        "Ask how they are and whether this is a good time to talk",
+        "Share the short check-in message",
+        "Encourage a direct family call and end politely; stop immediately if asked"
+      ],
+      variables: { member_name: member, language_code: language.code,
+        language_name: language.name, checkin_message: clean(input.message) },
+      dashboardSetup: { orgId: clean(input.orgId), workspaceId: clean(input.workspaceId),
+        appId: clean(input.appId), appVersion: Number(input.appVersion) || 1,
+        connectionId: clean(input.connectionId), agentPhoneNumber: clean(input.agentPhoneNumber) },
+      safety: ["Only call with the family member's permission",
+        "Never pretend to be the family member who asked for the reminder",
+        "Stop immediately if the person asks to end the call"]
+    };
+  }
+  function validateVoiceAgentConfig(input) {
+    input = input || {};
+    var errors = [];
+    if (!clean(input.orgId)) errors.push("Organisation ID is required");
+    if (!clean(input.workspaceId)) errors.push("Workspace ID is required");
+    if (!clean(input.appId)) errors.push("Voice Agent app ID is required");
+    if (!Number.isInteger(Number(input.appVersion)) || Number(input.appVersion) < 1)
+      errors.push("App version must be a positive whole number");
+    if (!clean(input.connectionId)) errors.push("Connection ID is required");
+    if (!isValidPhone(input.agentPhoneNumber)) errors.push("Agent phone must include country code, e.g. +91…");
+    if (!isValidPhone(input.userPhoneNumber)) errors.push("Family member phone must include country code, e.g. +91…");
+    if (clean(input.webhookUrl) && !/^https:\/\//i.test(clean(input.webhookUrl)))
+      errors.push("Webhook URL must start with https://");
+    return errors;
+  }
+  function voiceAgentPayload(input) {
+    input = input || {};
+    var bp = voiceAgentBlueprint(input);
+    var payload = {
+      app_config: {
+        app_id: clean(input.appId),
+        app_version: Number(input.appVersion) || 1,
+        connection_config: { connection_id: clean(input.connectionId),
+          agent_phone_number: normalizePhone(input.agentPhoneNumber) },
+        agent_variables: bp.variables,
+        app_type: "agent",
+        app_overrides: { initial_bot_message: bp.openingMessage,
+          initial_language_name: bp.language.name }
+      },
+      user_config: { user_phone_number: normalizePhone(input.userPhoneNumber) }
+    };
+    if (clean(input.webhookUrl)) payload.webhook_config =
+      { url: clean(input.webhookUrl), metadata: { source: "anvaya-family-ai", member_name: bp.member } };
+    return payload;
+  }
+  function extractDictateText(data) {
+    if (!data) return "";
+    return clean(data.text || data.finished_text || data.transcript || data.output ||
+      (data.data && (data.data.text || data.data.transcript)) || "");
+  }
+  /* Document AI: pull readable text out of varied result shapes */
+  function extractDocumentText(data) {
+    var seen = [];
+    function walk(value, depth) {
+      if (value == null || depth > 8) return "";
+      if (typeof value === "string") return value.trim();
+      if (Array.isArray(value)) return value.map(function (i) { return walk(i, depth + 1); }).filter(Boolean).join("\n\n");
+      if (typeof value === "object") {
+        if (seen.indexOf(value) >= 0) return "";
+        seen.push(value);
+        var preferred = ["markdown", "md", "text", "content", "extracted_text", "result", "output", "pages", "data"];
+        for (var i = 0; i < preferred.length; i++) {
+          if (Object.prototype.hasOwnProperty.call(value, preferred[i])) {
+            var found = walk(value[preferred[i]], depth + 1);
+            if (found) return found;
+          }
+        }
+        return Object.keys(value).map(function (k) { return walk(value[k], depth + 1); }).filter(Boolean).join("\n\n");
+      }
+      return "";
+    }
+    return walk(data, 0).trim();
+  }
+  var api = { LANGUAGES: LANGUAGES, STARTERS: STARTERS, langByCode: langByCode,
+    fallbackStarter: fallbackStarter, normalizePhone: normalizePhone, isValidPhone: isValidPhone,
+    telLink: telLink, whatsappLink: whatsappLink, validateMember: validateMember,
+    dueStatus: dueStatus, urgency: urgency, sortByUrgency: sortByUrgency,
+    streakAndWeek: streakAndWeek,
+    voiceAgentBlueprint: voiceAgentBlueprint, validateVoiceAgentConfig: validateVoiceAgentConfig,
+    voiceAgentPayload: voiceAgentPayload, extractDictateText: extractDictateText,
+    extractDocumentText: extractDocumentText };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.AnvayaLogic = api;
+})(typeof window !== "undefined" ? window : globalThis);
 
-<script src="logic.js"></script>
-<script src="sarvam.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+</script><script>
+/* Anvaya Family AI — exactly 7 useful Sarvam products, real endpoints.
+   Sarvam 105B · Saaras · Bulbul · Mayura Translate · Dictate
+   Document AI · Voice Agents
+   Credits are used only when a key is saved AND a feature is clicked.
+   Key is user-entered, kept only in localStorage, sent only to Sarvam APIs. */
+(function (root) {
+  "use strict";
+  var API = "https://api.sarvam.ai";
+  function key() { try { return localStorage.getItem("anvayaFamily.sarvamApiKey.v1") || ""; } catch (e) { return ""; } }
+  function hasKey() { return !!key(); }
+  async function req(url, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({}, opts.headers || {});
+    if (!opts.noKey) opts.headers["api-subscription-key"] = key();
+    var res = await fetch(url, opts);
+    var text = await res.text();
+    var data; try { data = JSON.parse(text); } catch (e) { data = { raw: text }; }
+    if (!res.ok) throw new Error((data && (data.message || (data.error && data.error.message))) || ("HTTP " + res.status));
+    return data;
+  }
+  function json(url, body, headers) {
+    return req(url, { method: "POST",
+      headers: Object.assign({ "Content-Type": "application/json" }, headers || {}),
+      body: JSON.stringify(body) });
+  }
+  var Sarvam = {
+    hasKey: hasKey,
+    /* 1 · Sarvam 105B — personalised conversation starter / check-in */
+    starter: function (member, languageName, tone) {
+      return json(API + "/v2/chat/completions", {
+        model: "sarvam-105b-conversations",
+        messages: [
+          { role: "system", content: "You help someone call family more. Write ONE warm, natural " +
+            tone + " conversation starter in " + languageName + " only. 2-3 short sentences. " +
+            "No translation, no explanation, no quotes." },
+          { role: "user", content: "For: " + member.name + " (" + (member.relation || "family") + ")" +
+            (member.notes ? ". Notes: " + member.notes : "") +
+            (member.lastCalledAt ? ". Last called: " + member.lastCalledAt : ". Never called yet.") }
+        ]
+      }).then(function (d) { return d.choices[0].message.content.trim(); });
+    },
+    /* 2 · Saaras — voice note to text */
+    transcribe: function (file, languageCode) {
+      var fd = new FormData();
+      fd.append("file", file); fd.append("model", "saaras:v4");
+      fd.append("mode", "codemix"); fd.append("language_code", languageCode);
+      return req(API + "/speech-to-text", { method: "POST", body: fd })
+        .then(function (d) { return d.transcript; });
+    },
+    /* 3 · Bulbul — hear a message aloud */
+    speak: function (text, languageCode) {
+      return json(API + "/text-to-speech", {
+        text: text.slice(0, 2400), language_code: languageCode,
+        target_language_code: languageCode, model: "bulbul:v3",
+        speaker: languageCode === "te-IN" ? "neha" : "priya",
+        output_audio_codec: "mp3"
+      }).then(function (d) {
+        var bin = atob(d.audios[0]); var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new Blob([bytes], { type: "audio/mpeg" });
+      });
+    },
+    /* 4 · Mayura / Sarvam Translate — message between family languages */
+    translate: function (text, sourceCode, targetCode) {
+      return json(API + "/translate", {
+        input: text.slice(0, 1000), source_language_code: sourceCode,
+        target_language_code: targetCode, model: "mayura:v1", mode: "modern-colloquial"
+      }).then(function (d) { return d.translated_text; });
+    },
+    /* 5 · Dictate — spoken message cleaned into ready-to-send text */
+    dictate: function (file, languageCode, vocabulary) {
+      var fd = new FormData();
+      fd.append("file", file); fd.append("model", "dictate-v1");
+      fd.append("language_code", languageCode); fd.append("mode", "codemix");
+      if (vocabulary && vocabulary.length) fd.append("vocabulary", JSON.stringify(vocabulary));
+      fd.append("context", JSON.stringify({ text: "A short family check-in message to send on WhatsApp. Keep names exact, remove fillers and false starts." }));
+      return req(API + "/v2/dictate", { method: "POST", body: fd });
+    },
+    /* 6 · Voice Agents — reminder/check-in instant call (explicit confirm only) */
+    placeVoiceAgentCall: function (config, payload) {
+      var url = "https://apps.sarvam.ai/api/outbounds/v1/orgs/" +
+        encodeURIComponent(config.orgId) + "/workspaces/" +
+        encodeURIComponent(config.workspaceId) + "/outbounds";
+      return req(url, { method: "POST", noKey: true,
+        headers: { "Content-Type": "application/json", "X-API-Key": key() },
+        body: JSON.stringify(payload) });
+    },
+    /* Document AI — scan a family letter/note into text */
+    parseDocument: async function (file, languageCode, onStatus) {
+      var fd = new FormData();
+      fd.append("file", file); fd.append("language", languageCode);
+      fd.append("output_format", "md"); fd.append("model", "sarvam-vision-v1");
+      fd.append("content_type", "mixed");
+      var job = await req(API + "/doc-ai/v1/job/parse", { method: "POST", body: fd });
+      var jobId = job.job_id || job.id || (job.data && (job.data.job_id || job.data.id));
+      if (!jobId) throw new Error("Document AI did not return a job id");
+      if (onStatus) onStatus("Document AI job submitted…");
+      var status = "";
+      for (var attempt = 0; attempt < 60; attempt++) {
+        var info = await req(API + "/doc-ai/v1/job/" + encodeURIComponent(jobId) + "/status", { method: "GET" });
+        status = String(info.status || info.state || (info.data && (info.data.status || info.data.state)) || "").toLowerCase();
+        if (onStatus) onStatus("Document AI status: " + (status || "processing") + "…");
+        if (["completed","complete","succeeded","success","done","finished"].indexOf(status) >= 0) break;
+        if (["failed","failure","error","cancelled","canceled"].indexOf(status) >= 0)
+          throw new Error(info.message || info.error || "Document AI job failed");
+        await new Promise(function (r) { setTimeout(r, 3000); });
+      }
+      if (["completed","complete","succeeded","success","done","finished"].indexOf(status) < 0)
+        throw new Error("Document AI job is still processing; try again shortly");
+      var results = await req(API + "/doc-ai/v1/job/" + encodeURIComponent(jobId) + "/results", { method: "GET" });
+      return { jobId: jobId, status: status, results: results };
+    }
+  };
+  root.AnvayaSarvam = Sarvam;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script><script>
+/* Anvaya Family AI UI wiring. Live Sarvam when key saved; demo fallbacks labelled. */
+(function () {
+  "use strict";
+  var L = window.AnvayaLogic, S = window.AnvayaSarvam;
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = "anvayaFamily.sarvamApiKey.v1";
+  function load(k, fallback) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fallback : v; } catch (e) { return fallback; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function demoMembers() {
+    var now = Date.now();
+    return [
+      { id: "m_amma", name: "Amma", relation: "Mother", phone: "+919000000001", callEveryDays: 2, language: "te-IN", notes: "Ask about garden and knee pain", lastCalledAt: new Date(now - 5 * 86400000).toISOString(), demo: true },
+      { id: "m_nanna", name: "Nanna", relation: "Father", phone: "+919000000002", callEveryDays: 3, language: "te-IN", notes: "Ask about farm work", lastCalledAt: new Date(now - 1 * 86400000).toISOString(), demo: true },
+      { id: "m_ammamma", name: "Ammamma", relation: "Grandmother", phone: "+919000000003", callEveryDays: 4, language: "te-IN", notes: "Prefers listening over reading", lastCalledAt: null, demo: true },
+      { id: "m_chelli", name: "Chelli", relation: "Sister", phone: "+919000000004", callEveryDays: 5, language: "hi-IN", notes: "College exams this month", lastCalledAt: new Date(now - 5 * 86400000).toISOString(), demo: true }
+    ];
+  }
+  var members = load("anvayaFamily.members.v1", null);
+  if (!members) { members = demoMembers(); save("anvayaFamily.members.v1", members); }
+  var callLog = load("anvayaFamily.callLog.v1", []);
+  var lastStarter = "", lastTranscript = "", lastTranslate = "", lastDoc = "";
+  var audioBlob = null, docFile = null, recorder = null, chunks = [];
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false;
+    setTimeout(function () { t.hidden = true; }, 3200); }
+  function out(id, text, live) {
+    $(id).innerHTML = '<span class="tag ' + (live ? "tag-live" : "tag-demo") + '">' +
+      (live ? "Sarvam AI · live" : "Demo fallback") + "</span><p>" + esc(text) + "</p>";
+  }
+  function memberById(id) { return members.find(function (m) { return m.id === id; }); }
+  function fillLangs(id, selected) {
+    $(id).innerHTML = L.LANGUAGES.map(function (l) {
+      return '<option value="' + l.code + '"' + (l.code === selected ? " selected" : "") + ">" +
+        esc(l.native) + " (" + l.name + ")</option>"; }).join("");
+  }
+  function fillMembers(id) {
+    var cur = $(id).value;
+    $(id).innerHTML = members.map(function (m) {
+      return '<option value="' + m.id + '">' + esc(m.name) + " · " + esc(m.relation || "family") + "</option>"; }).join("");
+    if (cur && memberById(cur)) $(id).value = cur;
+  }
+  function render() {
+    var q = $("searchInput").value.trim().toLowerCase();
+    var sorted = L.sortByUrgency(members);
+    var due = members.filter(function (m) { return L.dueStatus(m).status !== "ok"; });
+    var stats = L.streakAndWeek(callLog);
+    $("statDue").textContent = due.length;
+    $("statStreak").textContent = stats.streak;
+    $("statWeek").textContent = stats.callsThisWeek;
+    $("statMembers").textContent = members.length;
+    var banner = $("dueBanner");
+    if (due.length) {
+      banner.hidden = false;
+      banner.innerHTML = "☎ <strong>" + due.length + " call" + (due.length > 1 ? "s" : "") + " due:</strong> " +
+        L.sortByUrgency(due).map(function (m) { return esc(m.name) + " (" + L.dueStatus(m).label + ")"; }).join(", ");
+    } else banner.hidden = true;
+    var shown = sorted.filter(function (m) {
+      return !q || (m.name + " " + (m.relation || "")).toLowerCase().indexOf(q) >= 0; });
+    $("emptyState").hidden = shown.length > 0;
+    $("memberGrid").innerHTML = shown.map(function (m) {
+      var d = L.dueStatus(m);
+      var starter = L.fallbackStarter(m, m.language);
+      return '<article class="card status-' + d.status + '">' +
+        '<div class="card-head"><div><h3>' + esc(m.name) + (m.demo ? ' <span class="tag tag-demo">demo</span>' : "") + "</h3>" +
+        '<p class="hint">' + esc(m.relation || "Family") + " · " + esc(L.langByCode(m.language).native) +
+        " · every " + m.callEveryDays + "d</p></div>" +
+        '<span class="badge badge-' + d.status + '">' + esc(d.label) + "</span></div>" +
+        (m.notes ? '<p class="notes">' + esc(m.notes) + "</p>" : "") +
+        '<p class="hint">' + (m.lastCalledAt ? "Last called " + new Date(m.lastCalledAt).toLocaleDateString() : "Not called yet") + "</p>" +
+        '<div class="row wrap">' +
+        '<a class="btn btn-primary" href="' + L.telLink(m.phone) + '" data-call="' + m.id + '">📞 Call</a>' +
+        '<a class="btn btn-soft" target="_blank" rel="noopener" href="' + L.whatsappLink(m.phone, starter) + '">WhatsApp</a>' +
+        '<button class="btn btn-ghost" type="button" data-edit="' + m.id + '">Edit</button>' +
+        '<button class="btn btn-ghost" type="button" data-delete="' + m.id + '">Delete</button>' +
+        "</div></article>";
+    }).join("");
+    ["starterMember", "agentMember"].forEach(fillMembers);
+    var pill = $("modePill");
+    if (S.hasKey()) { pill.textContent = "Sarvam key saved"; pill.className = "pill pill-live"; }
+    else { pill.textContent = "Demo mode"; pill.className = "pill pill-demo"; }
+    syncAgentPhone();
+  }
+  function persist() { save("anvayaFamily.members.v1", members); save("anvayaFamily.callLog.v1", callLog); render(); }
+  function markCalled(id) {
+    var m = memberById(id); if (!m) return;
+    m.lastCalledAt = new Date().toISOString();
+    callLog.push({ memberId: id, at: m.lastCalledAt });
+    persist(); toast("Marked " + m.name + " as called today ❤️");
+  }
+  $("memberGrid").addEventListener("click", function (e) {
+    var call = e.target.closest("[data-call]"), edit = e.target.closest("[data-edit]"), del = e.target.closest("[data-delete]");
+    if (call) markCalled(call.getAttribute("data-call"));
+    if (edit) openMember(memberById(edit.getAttribute("data-edit")));
+    if (del) { var m = memberById(del.getAttribute("data-delete"));
+      if (m && confirm("Delete " + m.name + "?")) { members = members.filter(function (x) { return x.id !== m.id; }); persist(); } }
+  });
+  function openMember(m) {
+    $("memberModalTitle").textContent = m ? "Edit family member" : "Add family member";
+    $("fId").value = m ? m.id : ""; $("fName").value = m ? m.name : "";
+    $("fRelation").value = m ? m.relation || "" : ""; $("fPhone").value = m ? m.phone : "";
+    $("fEvery").value = m ? m.callEveryDays : 3; $("fLang").value = m ? m.language : "te-IN";
+    $("fNotes").value = m ? m.notes || "" : ""; $("formError").hidden = true;
+    $("memberModal").hidden = false; $("fName").focus();
+  }
+  $("addMember").onclick = function () { openMember(null); };
+  $("heroAdd").onclick = function () { openMember(null); };
+  $("cancelMember").onclick = function () { $("memberModal").hidden = true; };
+  $("memberForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = { name: $("fName").value.trim(), relation: $("fRelation").value.trim(),
+      phone: L.normalizePhone($("fPhone").value), callEveryDays: Number($("fEvery").value),
+      language: $("fLang").value, notes: $("fNotes").value.trim() };
+    var errors = L.validateMember(data);
+    if (errors.length) { var err = $("formError"); err.textContent = errors.join(". "); err.hidden = false; return; }
+    var id = $("fId").value;
+    if (id) Object.assign(memberById(id), data, { demo: false });
+    else members.push(Object.assign({ id: "m_" + Date.now().toString(36), lastCalledAt: null }, data));
+    $("memberModal").hidden = true; persist(); toast("Saved " + data.name);
+  });
+  $("searchInput").addEventListener("input", render);
+  $("resetDemo").onclick = function () { members = demoMembers(); callLog = []; persist(); toast("Demo data reset"); };
+
+  /* Settings / key */
+  $("openSettings").onclick = function () {
+    $("settingsModal").hidden = false;
+    $("keyStatus").textContent = S.hasKey() ? "✓ Key saved in this browser. Live Sarvam features are enabled." : "No key saved — demo mode.";
+    $("apiKeyInput").focus();
+  };
+  $("closeSettings").onclick = function () { $("settingsModal").hidden = true; };
+  $("saveKey").onclick = function () {
+    var v = $("apiKeyInput").value.trim();
+    if (!v) { $("keyStatus").textContent = "Paste a key first."; return; }
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    $("apiKeyInput").value = ""; $("keyStatus").textContent = "✓ Key saved in this browser. Live Sarvam features are enabled.";
+    render(); toast("Sarvam key saved");
+  };
+  $("clearKey").onclick = function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    $("keyStatus").textContent = "Key removed — demo mode."; render();
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { $("memberModal").hidden = true; $("settingsModal").hidden = true; }
+  });
+
+  function copyText(text) {
+    if (!text) { toast("Nothing to copy yet"); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast("Copied"); });
+    else toast(text);
+  }
+  async function speak(text, code, statusId) {
+    if (!text) { toast("Nothing to speak yet"); return; }
+    if (S.hasKey()) {
+      try {
+        if (statusId) $(statusId).textContent = "Speaking…";
+        var blob = await S.speak(text, code);
+        var audio = new Audio(URL.createObjectURL(blob));
+        audio.onended = function () { if (statusId) $(statusId).textContent = "Bulbul · live Sarvam voice ✓"; };
+        await audio.play();
+        if (statusId) $(statusId).textContent = "Bulbul · live Sarvam voice ✓";
+        return;
+      } catch (e) { toast("Bulbul failed, using browser voice: " + e.message); }
+    }
+    var u = new SpeechSynthesisUtterance(text); u.lang = code;
+    speechSynthesis.speak(u);
+    if (statusId) $(statusId).textContent = "Demo fallback · browser voice";
+  }
+
+  /* Starter (Sarvam 105B) */
+  $("genStarter").onclick = async function () {
+    var m = memberById($("starterMember").value); if (!m) return;
+    var code = $("starterLang").value;
+    if (S.hasKey()) {
+      try { lastStarter = await S.starter(m, L.langByCode(code).name, $("starterTone").value);
+        out("starterOut", lastStarter, true); }
+      catch (e) { lastStarter = L.fallbackStarter(m, code);
+        out("starterOut", lastStarter + " (105B error: " + e.message + ")", false); }
+    } else { lastStarter = L.fallbackStarter(m, code); out("starterOut", lastStarter, false); }
+    $("waStarter").href = L.whatsappLink(m.phone, lastStarter);
+  };
+  $("copyStarter").onclick = function () { copyText(lastStarter); };
+  $("speakStarter").onclick = function () { speak(lastStarter, $("starterLang").value); };
+
+  /* Voice note: Saaras + Dictate */
+  function setAudio(blob, name) {
+    audioBlob = blob;
+    $("voicePreview").src = URL.createObjectURL(blob); $("voicePreview").hidden = false;
+    $("transcribeBtn").disabled = false; $("dictateBtn").disabled = false;
+    $("recordStatus").textContent = name || "Audio ready";
+  }
+  $("audioFile").addEventListener("change", function () {
+    if (this.files[0]) setAudio(this.files[0], this.files[0].name);
+  });
+  $("recordBtn").onclick = async function () {
+    if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+    try {
+      var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      chunks = []; recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = function (e) { chunks.push(e.data); };
+      recorder.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        setAudio(new Blob(chunks, { type: recorder.mimeType || "audio/webm" }), "Recorded voice note");
+        $("recordBtn").textContent = "● Record";
+      };
+      recorder.start(); $("recordBtn").textContent = "■ Stop";
+      $("recordStatus").textContent = "Recording… tap Stop when done (max ~30s for Saaras).";
+      setTimeout(function () { if (recorder && recorder.state === "recording") recorder.stop(); }, 30000);
+    } catch (e) { $("recordStatus").textContent = "Microphone unavailable: " + e.message; }
+  };
+  $("transcribeBtn").onclick = async function () {
+    if (!audioBlob) return;
+    var code = $("voiceLang").value;
+    if (S.hasKey()) {
+      try { lastTranscript = await S.transcribe(audioBlob, code); out("transcriptOut", lastTranscript, true); }
+      catch (e) { lastTranscript = L.fallbackStarter({ name: "Amma" }, code);
+        out("transcriptOut", lastTranscript + " (Saaras error: " + e.message + ")", false); }
+    } else { lastTranscript = L.fallbackStarter({ name: "Amma" }, code); out("transcriptOut", lastTranscript, false); }
+  };
+  $("dictateBtn").onclick = async function () {
+    if (!audioBlob) return;
+    var code = $("voiceLang").value;
+    if (S.hasKey()) {
+      try { var data = await S.dictate(audioBlob, code, members.map(function (m) { return m.name; }));
+        lastTranscript = L.extractDictateText(data) || JSON.stringify(data);
+        out("transcriptOut", lastTranscript, true); }
+      catch (e) { out("transcriptOut", "Dictate error: " + e.message, false); }
+    } else { lastTranscript = L.fallbackStarter({ name: "Amma" }, code);
+      out("transcriptOut", lastTranscript + " — cleaned, ready to send.", false); }
+  };
+  $("copyTranscript").onclick = function () { copyText(lastTranscript); };
+  $("speakTranscript").onclick = function () { speak(lastTranscript, $("voiceLang").value); };
+
+  /* Translate */
+  $("translateBtn").onclick = async function () {
+    var text = $("translateText").value.trim(); if (!text) return;
+    if (S.hasKey()) {
+      try { lastTranslate = await S.translate(text, $("translateFrom").value, $("translateTo").value);
+        out("translateOut", lastTranslate, true); }
+      catch (e) { lastTranslate = text; out("translateOut", text + " (Mayura error: " + e.message + ")", false); }
+    } else { lastTranslate = L.fallbackStarter({ name: "Amma" }, $("translateTo").value);
+      out("translateOut", lastTranslate, false); }
+  };
+  $("copyTranslate").onclick = function () { copyText(lastTranslate); };
+  $("speakTranslate").onclick = function () { speak(lastTranslate, $("translateTo").value); };
+
+  /* Bulbul speak */
+  $("speakBtn").onclick = function () { speak($("speakText").value.trim(), $("speakLang").value, "speakStatus"); };
+
+  /* Document AI */
+  $("docFile").addEventListener("change", function () {
+    docFile = this.files[0] || null;
+    $("docBtn").disabled = !docFile;
+    $("docStatus").textContent = docFile ? docFile.name : "";
+  });
+  $("docBtn").onclick = async function () {
+    if (!docFile) return;
+    if (S.hasKey()) {
+      try { var r = await S.parseDocument(docFile, $("docLang").value, function (s) { $("docStatus").textContent = s; });
+        lastDoc = L.extractDocumentText(r.results) || "Document read, but no text was returned.";
+        out("docOut", lastDoc, true); $("docStatus").textContent = "Done ✓"; }
+      catch (e) { out("docOut", "Document AI error: " + e.message, false); }
+    } else { lastDoc = "Dear family, we are all well here. Please call this Sunday evening. — (demo letter text)";
+      out("docOut", lastDoc, false); }
+  };
+  $("copyDoc").onclick = function () { copyText(lastDoc); };
+  $("speakDoc").onclick = function () { speak(lastDoc, $("docLang").value); };
+
+  /* Voice Agents */
+  function agentInput() {
+    var m = memberById($("agentMember").value);
+    return { member: m ? m.name : "", language: m ? m.language : "te-IN",
+      message: lastStarter || (m ? L.fallbackStarter(m, m.language) : ""),
+      orgId: $("agentOrg").value, workspaceId: $("agentWorkspace").value,
+      appId: $("agentApp").value, appVersion: $("agentVersion").value,
+      connectionId: $("agentConnection").value, agentPhoneNumber: $("agentPhone").value,
+      userPhoneNumber: $("agentUserPhone").value, webhookUrl: $("agentWebhook").value };
+  }
+  function syncAgentPhone() {
+    var m = memberById($("agentMember").value);
+    if (m && !$("agentUserPhone").value) $("agentUserPhone").value = m.phone;
+  }
+  $("agentMember").addEventListener("change", function () {
+    var m = memberById(this.value); if (m) $("agentUserPhone").value = m.phone;
+  });
+  $("agentBlueprint").onclick = function () {
+    download("anvaya-voice-agent-blueprint.json", L.voiceAgentBlueprint(agentInput()));
+    out("agentOut", "Voice Agent blueprint exported. Set it up in the Sarvam dashboard, then paste the IDs here.", false);
+  };
+  $("agentPreview").onclick = function () {
+    out("agentOut", JSON.stringify(L.voiceAgentPayload(agentInput()), null, 2), false);
+  };
+  $("agentCall").onclick = async function () {
+    var input = agentInput();
+    var errors = L.validateVoiceAgentConfig(input);
+    if (!$("agentConsent").checked) errors.push("Tick consent: they agreed to a reminder call");
+    if (!$("agentConfirm").checked) errors.push("Tick confirm to place this real call");
+    if (!S.hasKey()) errors.push("Save your Sarvam API key in Settings first");
+    if (errors.length) { out("agentOut", errors.join(". "), false); return; }
+    try { var r = await S.placeVoiceAgentCall(input, L.voiceAgentPayload(input));
+      out("agentOut", "Reminder call placed ✓ " + JSON.stringify(r).slice(0, 400), true);
+      $("agentConfirm").checked = false; }
+    catch (e) { out("agentOut", "Voice Agents error: " + e.message + ". No call was faked.", false); }
+  };
+
+  /* Init language selects */
+  fillLangs("fLang", "te-IN"); fillLangs("starterLang", "te-IN"); fillLangs("voiceLang", "te-IN");
+  fillLangs("translateFrom", "en-IN"); fillLangs("translateTo", "te-IN");
+  fillLangs("speakLang", "te-IN"); fillLangs("docLang", "te-IN");
+  render();
+})();
+
+</script>
+</body></html>
