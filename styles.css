@@ -122,3 +122,10 @@ footer{border-top:1px solid var(--line);padding:1.6rem clamp(1rem,4vw,2.5rem);te
 .check input{width:auto;margin-top:.2rem}
 .output pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem;margin:0}
 .btn-block{margin-top:.5rem}
+
+/* Day 2: elder-friendly large text — bigger type + 48px tap targets, persisted */
+body.large-text{font-size:112.5%}
+body.large-text .btn{min-height:48px;padding:.75rem 1.15rem}
+body.large-text select,body.large-text input,body.large-text textarea{min-height:48px}
+body.large-text .meta,body.large-text .notes,body.large-text .hint{font-size:1rem}
+#largeTextToggle[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}

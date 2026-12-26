@@ -29,6 +29,7 @@
         <option value="hi">हिन्दी</option>
       </select>
     </label>
+    <button id="largeTextToggle" class="btn btn-ghost" type="button" aria-pressed="false" title="Elder-friendly large text">A+ <span data-i18n="largeText">Large text</span></button>
     <button id="openSettings" class="btn btn-ghost" type="button">⚙ <span data-i18n="settings">Settings</span></button>
   </div>
 </header>
@@ -52,7 +53,7 @@
     </div>
   </section>
 
-  <div id="dueBanner" class="due-banner" hidden></div>
+  <div id="dueBanner" class="due-banner" role="status" aria-live="polite" hidden></div>
 
   <section id="family" aria-labelledby="familyTitle">
     <div class="section-head">

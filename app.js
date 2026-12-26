@@ -8,13 +8,14 @@
   var LS = {
     members: "manaFamily.members.v1",
     log: "manaFamily.callLog.v1",
-    uiLang: "manaFamily.uiLang.v1"
+    uiLang: "manaFamily.uiLang.v1",
+    largeText: "manaFamily.largeText.v1"
   };
 
   /* ---------------- i18n (UI chrome; content stays as entered) ---------------- */
   var I18N = {
     en: {
-      tagline: "Call family more, with love", settings: "Settings",
+      tagline: "Call family more, with love", settings: "Settings", largeText: "Large text",
       heroTitle: "A small call can make their whole day.",
       heroBody: "Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in 10 Indian languages — powered by 11 Sarvam products: 105B, Token Factory, Prism, Saaras, Bulbul, Mayura, Dictate, Document AI, Content Studio, Voice Agents and Cowork.",
       addMember: "Add family member", tryAi: "Try the AI studio",
@@ -43,7 +44,7 @@
       every: "every", demo: "demo", demoMode: "Demo mode", liveMode: "Sarvam key saved"
     },
     te: {
-      tagline: "ప్రేమతో కుటుంబానికి ఎక్కువగా call చేయండి", settings: "సెట్టింగ్స్",
+      tagline: "ప్రేమతో కుటుంబానికి ఎక్కువగా call చేయండి", settings: "సెట్టింగ్స్", largeText: "పెద్ద అక్షరాలు",
       heroTitle: "ఒక చిన్న call వారి రోజునే మార్చగలదు.",
       heroBody: "ఎవరికి call చేయాలో Mana Family AI గుర్తుంచుకుంటుంది, సమయం వచ్చినప్పుడు మృదువుగా గుర్తుచేస్తుంది, తెలుగు/హిందీ/English లో మాట మొదలుపెట్టడానికి Sarvam 105B, Saaras, Bulbul తో సహాయం చేస్తుంది.",
       addMember: "కుటుంబ సభ్యుడిని చేర్చండి", tryAi: "AI studio చూడండి",
@@ -72,7 +73,7 @@
       every: "ప్రతి", demo: "demo", demoMode: "Demo mode", liveMode: "Sarvam key save అయింది"
     },
     hi: {
-      tagline: "प्यार से परिवार को ज़्यादा call करें", settings: "सेटिंग्स",
+      tagline: "प्यार से परिवार को ज़्यादा call करें", settings: "सेटिंग्स", largeText: "बड़े अक्षर",
       heroTitle: "एक छोटी-सी call उनका पूरा दिन बना सकती है।",
       heroBody: "Mana Family AI याद रखता है कि आपको किसे call करना था, समय आने पर प्यार से याद दिलाता है, और Sarvam 105B, Saaras व Bulbul से तेलुगु/हिन्दी/English में बात शुरू करने में मदद करता है।",
       addMember: "परिवार सदस्य जोड़ें", tryAi: "AI studio आज़माएँ",
@@ -718,6 +719,19 @@
     $("apiKeyInput").value = "";
     refreshKeyStatus();
     toast("Key removed · demo mode");
+  });
+
+  /* ---------------- elder-friendly large text (Day 2 accessibility) ---------------- */
+  function applyLargeText(on) {
+    document.body.classList.toggle("large-text", !!on);
+    $("largeTextToggle").setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  applyLargeText(localStorage.getItem(LS.largeText) === "1");
+  $("largeTextToggle").addEventListener("click", function () {
+    var on = !document.body.classList.contains("large-text");
+    localStorage.setItem(LS.largeText, on ? "1" : "0");
+    applyLargeText(on);
+    toast(on ? "A+ " + t("largeText") + " ✓" : "A " + t("largeText"));
   });
 
   /* ---------------- misc ---------------- */

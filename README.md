@@ -181,6 +181,7 @@ revoke it in Indus and create a fresh one.
 - [ ] Voice-first mode for elders: Saaras in → Sarvam 105B reply → Bulbul out
 - [ ] Family tree view and shared family circle (opt-in sync)
 - [x] 10 Indian languages across starters, voice, translate and speech
+- [x] Elder-friendly large-text mode (A+ toggle, 48px tap targets, remembered per browser) — Day 2, 26 Dec
 - [ ] Call outcome notes ("spoke 10 min, she's well") with gentle follow-ups
 
 ## License
