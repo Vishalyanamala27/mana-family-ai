@@ -161,6 +161,59 @@
     return list[idx].replace(/\{name\}/g, name);
   }
 
+  /* ---- Family Memory Timeline (Day 3) ----
+   * A memory is a small story/note saved after a call:
+   * { id, memberId, memberName, text, createdAt }. The member name is
+   * snapshotted so the note still reads correctly if that member is
+   * later renamed or removed from the family circle. Pure helpers only;
+   * persistence (localStorage) lives in app.js. */
+  var MEMORY_MAX_NAME = 60;
+  var MEMORY_MAX_TEXT = 500;
+
+  function validateMemory(input) {
+    var errors = [];
+    var memberName = String((input && input.memberName) || "").trim();
+    var text = String((input && input.text) || "").trim();
+    if (!memberName || memberName.length > MEMORY_MAX_NAME) errors.push("memberName");
+    if (!text || text.length > MEMORY_MAX_TEXT) errors.push("text");
+    return { ok: errors.length === 0, errors: errors };
+  }
+
+  function createMemory(input, now, id) {
+    if (!validateMemory(input).ok) return null;
+    var createdAt = Number(now) || Date.now();
+    return {
+      id: String(id || ("mem-" + createdAt.toString(36))),
+      memberId: String((input && input.memberId) || ""),
+      memberName: String(input.memberName).trim(),
+      text: String(input.text).trim(),
+      createdAt: createdAt
+    };
+  }
+
+  function isMemory(entry) {
+    return !!entry && validateMemory(entry).ok &&
+      isFinite(Number(entry.createdAt)) && Number(entry.createdAt) > 0;
+  }
+
+  /* Newest first; invalid entries dropped; input array is not mutated. */
+  function sortMemories(memories) {
+    return (Array.isArray(memories) ? memories : [])
+      .filter(isMemory)
+      .slice()
+      .sort(function (a, b) {
+        if (Number(b.createdAt) !== Number(a.createdAt)) {
+          return Number(b.createdAt) - Number(a.createdAt);
+        }
+        return String(b.id || "").localeCompare(String(a.id || ""));
+      });
+  }
+
+  function removeMemory(memories, id) {
+    return (Array.isArray(memories) ? memories : [])
+      .filter(function (m) { return m && String(m.id) !== String(id); });
+  }
+
   function initials(name) {
     var parts = String(name || "?").trim().split(/\s+/);
     var first = parts[0] ? parts[0].charAt(0) : "?";
@@ -181,6 +234,12 @@
     callStreak: callStreak,
     callsThisWeek: callsThisWeek,
     validateMember: validateMember,
+    MEMORY_MAX_NAME: MEMORY_MAX_NAME,
+    MEMORY_MAX_TEXT: MEMORY_MAX_TEXT,
+    validateMemory: validateMemory,
+    createMemory: createMemory,
+    sortMemories: sortMemories,
+    removeMemory: removeMemory,
     fallbackStarter: fallbackStarter,
     initials: initials,
     STARTERS: STARTERS,

@@ -8,6 +8,7 @@
   var LS = {
     members: "manaFamily.members.v1",
     log: "manaFamily.callLog.v1",
+    memories: "manaFamily.memories.v1",
     uiLang: "manaFamily.uiLang.v1",
     largeText: "manaFamily.largeText.v1"
   };
@@ -17,13 +18,21 @@
     en: {
       tagline: "Call family more, with love", settings: "Settings", largeText: "Large text",
       heroTitle: "A small call can make their whole day.",
-      heroBody: "Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in 10 Indian languages — powered by 11 Sarvam products: 105B, Token Factory, Prism, Saaras, Bulbul, Mayura, Dictate, Document AI, Content Studio, Voice Agents and Cowork.",
+      heroBody: "Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in 10 Indian languages — powered by 7 Sarvam products: 105B, Saaras, Bulbul, Mayura, Dictate, Document AI and Voice Agents.",
       addMember: "Add family member", tryAi: "Try the AI studio",
       statDue: "due for a call", statStreak: "day streak", statWeek: "calls this week", statMembers: "family members",
       familyTitle: "Your family circle", resetDemo: "Reset demo data",
       emptyState: "No family members yet. Add your first loved one to begin.",
+      memoryTitle: "Family Memory Timeline",
+      memoryNote: "After a call, save one small story or note so the next call starts where this one ended. Memories stay in this browser.",
+      memoryFor: "About whom?", memoryStory: "What do you want to remember?",
+      memoryPlaceholder: "e.g. Amma said her knee is better and the curry-leaf plant has new leaves.",
+      memorySave: "Save memory", memorySaved: "Memory saved",
+      memoryEmpty: "No memories saved yet. After your next call, write one small thing here.",
+      memoryDelete: "Delete", memoryDeleted: "Memory deleted",
+      memoryError: "Choose a family member and write a short note (up to 500 characters).",
       aiTitle: "AI studio",
-      aiNote: "Works in demo mode without a key. Add your Sarvam API key in Settings for live use of all 11 Sarvam products.",
+      aiNote: "Works in demo mode without a key. Add your Sarvam API key in Settings for live use of the 7 Sarvam products.",
       starterTitle: "Conversation starter", forWhom: "For whom?", language: "Language", tone: "Tone",
       generate: "Generate starter", copy: "Copy", listen: "Listen",
       voiceTitle: "Voice note → text", record: "Record", uploadAudio: "Upload audio", transcribe: "Transcribe with Saaras",
@@ -36,7 +45,7 @@
       privacyNote: "Your family list and API key stay in this browser's localStorage. Nothing is uploaded except the text/audio you send to Sarvam APIs.",
       name: "Name", relation: "Relation", phone: "Phone (with country code)", callEvery: "Call every (days)",
       notes: "Notes (favourite topics, health, festivals…)", cancel: "Cancel", save: "Save",
-      keyHelp: "Paste your Sarvam API key to enable all 11 live Sarvam products. It is stored only in this browser (localStorage) and sent only to Sarvam APIs.",
+      keyHelp: "Paste your Sarvam API key to enable the 7 live Sarvam products. It is stored only in this browser (localStorage) and sent only to Sarvam APIs.",
       saveKey: "Save key", clearKey: "Remove key", close: "Close",
       call: "Call", whatsapp: "WhatsApp", markCalled: "Mark called", starter: "Starter", edit: "Edit", del: "Delete",
       dueNow: "Due now", neverCalled: "Not called yet", calledToday: "Called today",
@@ -51,6 +60,14 @@
       statDue: "call చేయాల్సినవారు", statStreak: "రోజుల streak", statWeek: "ఈ వారం calls", statMembers: "కుటుంబ సభ్యులు",
       familyTitle: "మీ కుటుంబ వలయం", resetDemo: "Demo data reset",
       emptyState: "ఇంకా ఎవరూ లేరు. మీ మొదటి ప్రియమైన వ్యక్తిని చేర్చండి.",
+      memoryTitle: "కుటుంబ జ్ఞాపకాల కాలరేఖ",
+      memoryNote: "Call తర్వాత ఒక చిన్న కథ లేదా గమనిక save చేయండి, తదుపరి call అక్కడి నుంచే మొదలవుతుంది. జ్ఞాపకాలు ఈ browser లోనే ఉంటాయి.",
+      memoryFor: "ఎవరి గురించి?", memoryStory: "ఏమి గుర్తుంచుకోవాలి?",
+      memoryPlaceholder: "ఉదా. అమ్మ మోకాలి నొప్పి తగ్గిందని, కరివేపాకు మొక్కకు కొత్త ఆకులు వచ్చాయని చెప్పింది.",
+      memorySave: "జ్ఞాపకం save చేయండి", memorySaved: "జ్ఞాపకం save అయింది",
+      memoryEmpty: "ఇంకా జ్ఞాపకాలు లేవు. తదుపరి call తర్వాత ఒక చిన్న విషయం ఇక్కడ రాయండి.",
+      memoryDelete: "Delete", memoryDeleted: "జ్ఞాపకం తొలగించబడింది",
+      memoryError: "కుటుంబ సభ్యుడిని ఎంచుకుని చిన్న గమనిక రాయండి (500 అక్షరాల వరకు).",
       aiTitle: "AI studio",
       aiNote: "Key లేకుండా demo mode లో పనిచేస్తుంది. Live Sarvam కోసం Settings లో API key చేర్చండి.",
       starterTitle: "మాట మొదలుపెట్టే వాక్యం", forWhom: "ఎవరి కోసం?", language: "భాష", tone: "భావం",
@@ -80,6 +97,14 @@
       statDue: "call के लिए due", statStreak: "दिन की streak", statWeek: "इस हफ़्ते calls", statMembers: "परिवार सदस्य",
       familyTitle: "आपका परिवार", resetDemo: "Demo data reset",
       emptyState: "अभी कोई नहीं है। अपने पहले प्रियजन को जोड़ें।",
+      memoryTitle: "परिवार की यादों की समयरेखा",
+      memoryNote: "Call के बाद एक छोटी कहानी या नोट save करें, ताकि अगली call वहीं से शुरू हो। यादें इसी browser में रहती हैं।",
+      memoryFor: "किसके बारे में?", memoryStory: "क्या याद रखना चाहते हैं?",
+      memoryPlaceholder: "जैसे: माँ ने कहा घुटने का दर्द कम है और करी-पत्ते के पौधे में नए पत्ते आए हैं।",
+      memorySave: "याद save करें", memorySaved: "याद save हो गई",
+      memoryEmpty: "अभी कोई याद save नहीं है। अगली call के बाद एक छोटी-सी बात यहाँ लिखें।",
+      memoryDelete: "Delete", memoryDeleted: "याद हटा दी गई",
+      memoryError: "परिवार सदस्य चुनें और छोटा नोट लिखें (500 अक्षर तक)।",
       aiTitle: "AI studio",
       aiNote: "बिना key के demo mode में चलता है। Live Sarvam के लिए Settings में API key जोड़ें।",
       starterTitle: "बातचीत की शुरुआत", forWhom: "किसके लिए?", language: "भाषा", tone: "भाव",
@@ -140,6 +165,9 @@
     persist();
   }
   if (!Array.isArray(callLog)) callLog = [];
+  /* Day 3: Family Memory Timeline — newest first, invalid entries dropped. */
+  var memories = L.sortMemories(load(LS.memories, []));
+  function persistMemories() { save(LS.memories, memories); }
 
   function persist() { save(LS.members, members); save(LS.log, callLog); }
 
@@ -254,7 +282,74 @@
       if (agentPrev && members.some(function (m) { return m.id === agentPrev; })) agentSel.value = agentPrev;
     }
     updateStarterLinks();
+    renderMemories();
   }
+
+  /* ---------------- Family Memory Timeline (Day 3) ---------------- */
+  function memoryDateText(ts) {
+    try {
+      return new Date(ts).toLocaleDateString(undefined, {
+        day: "numeric", month: "short", year: "numeric"
+      });
+    } catch (e) { return ""; }
+  }
+  function renderMemories() {
+    var sel = $("memoryMember");
+    if (!sel) return;
+    var prev = sel.value;
+    sel.innerHTML = members.map(function (m) {
+      return '<option value="' + esc(m.id) + '">' + esc(m.name) +
+        (m.relation ? " (" + esc(m.relation) + ")" : "") + "</option>";
+    }).join("");
+    if (prev && members.some(function (m) { return m.id === prev; })) sel.value = prev;
+    $("memoryText").placeholder = t("memoryPlaceholder");
+    var sorted = L.sortMemories(memories);
+    $("memoryEmpty").hidden = sorted.length > 0;
+    $("memoryList").innerHTML = sorted.map(function (mem) {
+      return '<article class="memory-card">' +
+        '<p class="memory-meta"><strong>' + esc(mem.memberName) + "</strong> · " +
+          esc(memoryDateText(mem.createdAt)) + "</p>" +
+        '<p class="memory-text">' + esc(mem.text) + "</p>" +
+        '<button class="btn btn-ghost" type="button" data-delete-memory="' + esc(mem.id) +
+          '" aria-label="' + esc(t("memoryDelete")) + " · " + esc(mem.memberName) + '">' +
+          esc(t("memoryDelete")) + "</button></article>";
+    }).join("");
+  }
+  $("memoryForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var m = memberById($("memoryMember").value);
+    var input = {
+      memberId: m ? m.id : "",
+      memberName: m ? m.name : "",
+      text: $("memoryText").value
+    };
+    var mem = L.createMemory(input, Date.now(),
+      "mem-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    if (!mem) {
+      var err = $("memoryError");
+      err.hidden = false;
+      err.textContent = t("memoryError");
+      return;
+    }
+    $("memoryError").hidden = true;
+    memories = L.sortMemories([mem].concat(memories));
+    persistMemories();
+    $("memoryText").value = "";
+    renderMemories();
+    toast("💛 " + t("memorySaved") + " · " + mem.memberName);
+  });
+  $("memoryList").addEventListener("click", function (ev) {
+    var del = ev.target.closest("[data-delete-memory]");
+    if (!del) return;
+    var id = del.getAttribute("data-delete-memory");
+    var target = memories.filter(function (m) { return String(m.id) === id; })[0];
+    if (!target) return;
+    if (!confirm(t("memoryDelete") + " · " + target.memberName + "?")) return;
+    memories = L.removeMemory(memories, id);
+    persistMemories();
+    renderMemories();
+    toast(t("memoryDeleted"));
+  });
 
   function memberById(id) {
     return members.filter(function (m) { return m.id === id; })[0] || null;

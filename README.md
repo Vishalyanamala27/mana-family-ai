@@ -80,6 +80,10 @@ Mana Family AI removes that friction:
   after explicit consent and confirmation.
 - 🔤 **Day 2: A+ Large Text** — elder-friendly bigger text and 48px tap
   targets, remembered in the browser.
+- 💛 **Day 3: Family Memory Timeline** — after a call, save one small
+  story or note about a family member; memories are shown newest-first
+  with the member's name and date, can be deleted, and stay in the
+  browser's `localStorage`.
 - 🧪 **Honest demo mode** — the complete core experience works without an API
   key, with clearly labelled demo fallbacks.
 - 📱 **Responsive and accessible** — labels, visible focus states,
@@ -145,6 +149,20 @@ On Day 2, Mana Family AI gained an elder-friendly **A+ Large Text** toggle:
 
 ---
 
+## Day 3 improvement: Family Memory Timeline
+
+A good call should not be forgotten by the next one.
+
+After speaking to a family member, save one small story or note about
+them — a health update, a festival plan, a joke they told. Memories
+appear newest-first in the **Family Memory Timeline** with the member's
+name and the date, can be deleted at any time, and work with A+ Large
+Text. They are stored only in the browser's `localStorage`
+(`manaFamily.memories.v1`); nothing new is sent to any API, and the
+seven-product Sarvam claim above is unchanged.
+
+---
+
 ## Quick start
 
 No installation or build step is required.
@@ -186,7 +204,7 @@ http://localhost:8080
 npm test
 ```
 
-Expected result: **6 tests passing**.
+Expected result: **9 tests passing**.
 
 ---
 
@@ -267,8 +285,8 @@ no bundler and no runtime dependencies.
 
 ## Privacy and safety
 
-- Family names, numbers, notes and call history stay in the browser's
-  `localStorage`.
+- Family names, numbers, notes, call history and saved memories stay in
+  the browser's `localStorage`.
 - There is no Mana Family AI backend, account system or analytics.
 - Text, audio or documents are sent to Sarvam only when the user explicitly
   uses the corresponding AI feature.
@@ -301,7 +319,8 @@ no bundler and no runtime dependencies.
 - [x] 10 Indian languages
 - [x] Seven Sarvam products in the core experience
 - [x] Day 2 elder-friendly A+ Large Text mode
-- [ ] Call-outcome notes and gentle follow-ups
+- [x] Day 3 Family Memory Timeline (call-outcome notes, newest-first)
+- [ ] Gentle follow-ups from saved memories
 - [ ] Festival and birthday awareness
 - [ ] Voice-first elder mode: Saaras → Sarvam 105B → Bulbul
 - [ ] Optional reminders and installable PWA experience

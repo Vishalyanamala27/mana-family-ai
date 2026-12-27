@@ -51,6 +51,46 @@ test("member validation", () => {
   assert.deepEqual(bad.errors.sort(), ["callEveryDays", "name", "phone"]);
 });
 
+test("memory validation requires a member name and a short note", () => {
+  assert.equal(L.validateMemory({ memberName: "Amma", text: "Told me about the garden." }).ok, true);
+  assert.deepEqual(L.validateMemory({ memberName: "  ", text: "Hi" }).errors, ["memberName"]);
+  assert.deepEqual(L.validateMemory({ memberName: "Amma", text: "   " }).errors, ["text"]);
+  assert.deepEqual(
+    L.validateMemory({ memberName: "Amma", text: "x".repeat(L.MEMORY_MAX_TEXT + 1) }).errors,
+    ["text"]
+  );
+  assert.equal(L.createMemory({ memberName: "", text: "" }, NOW, "m1"), null);
+});
+
+test("createMemory trims and snapshots the member name", () => {
+  const mem = L.createMemory(
+    { memberId: "demo-amma", memberName: "  Amma ", text: "  Knee is better now. " },
+    NOW,
+    "mem-1"
+  );
+  assert.deepEqual(mem, {
+    id: "mem-1",
+    memberId: "demo-amma",
+    memberName: "Amma",
+    text: "Knee is better now.",
+    createdAt: NOW
+  });
+});
+
+test("sortMemories is newest-first, drops invalid entries, does not mutate", () => {
+  const input = [
+    { id: "a", memberName: "Amma", text: "Oldest", createdAt: NOW - 2 * DAY },
+    { id: "bad", memberName: "", text: "No name", createdAt: NOW },
+    { id: "c", memberName: "Nanna", text: "Newest", createdAt: NOW },
+    { id: "b", memberName: "Chelli", text: "Middle", createdAt: NOW - DAY },
+    null
+  ];
+  assert.deepEqual(L.sortMemories(input).map((m) => m.id), ["c", "b", "a"]);
+  assert.equal(input[0].id, "a"); // original order untouched
+  assert.deepEqual(L.sortMemories("nope"), []);
+  assert.deepEqual(L.removeMemory(input, "b").map((m) => m.id), ["a", "bad", "c"]);
+});
+
 test("fallback starters are localized and personalized", () => {
   assert.match(L.fallbackStarter({ name: "Amma" }, "en", 0), /Amma/);
   assert.match(L.fallbackStarter({ name: "అమ్మ" }, "te", 1), /అమ్మ/);

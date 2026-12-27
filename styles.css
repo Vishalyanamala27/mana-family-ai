@@ -129,3 +129,15 @@ body.large-text .btn{min-height:48px;padding:.75rem 1.15rem}
 body.large-text select,body.large-text input,body.large-text textarea{min-height:48px}
 body.large-text .meta,body.large-text .notes,body.large-text .hint{font-size:1rem}
 #largeTextToggle[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* Day 3: Family Memory Timeline — same card language, elder-friendly */
+.memory-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.memory-form label{margin-top:0}
+.memory-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.memory-card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow)}
+.memory-meta{color:var(--muted);font-size:.92rem;margin:0 0 .45rem}
+.memory-meta strong{color:#134e4a}
+.memory-text{margin:0 0 .8rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.memory-card .btn{padding:.45rem .8rem;font-size:.88rem}
+body.large-text .memory-text{font-size:1.08rem}
+body.large-text .memory-meta{font-size:1rem}

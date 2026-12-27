@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mana Family AI — Call Family More</title>
-<meta name="description" content="Mana Family AI helps you call family more: gentle reminders, one-tap calls, and warm conversation starters in 10 Indian languages, powered by 11 Sarvam AI products.">
+<meta name="description" content="Mana Family AI helps you call family more: gentle reminders, one-tap calls, and warm conversation starters in 10 Indian languages, powered by 7 Sarvam AI products.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 18c0 14 12 26 26 26l4-8-11-5-4 4c-4-2-7-5-9-9l4-4-5-11z' fill='%23fff7ed'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -39,7 +39,7 @@
     <div class="hero-copy">
       <p class="eyebrow">Sarvam Year-End Hackathon · Track 6 · Call Family More</p>
       <h1 id="heroTitle" data-i18n="heroTitle">A small call can make their whole day.</h1>
-      <p data-i18n="heroBody">Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in 10 Indian languages — powered by 11 Sarvam products: 105B, Token Factory, Prism, Saaras, Bulbul, Mayura, Dictate, Document AI, Content Studio, Voice Agents and Cowork.</p>
+      <p data-i18n="heroBody">Mana Family AI remembers who you meant to call, nudges you gently when someone is due, and helps you start the conversation in 10 Indian languages — powered by 7 Sarvam products: 105B, Saaras, Bulbul, Mayura, Dictate, Document AI and Voice Agents.</p>
       <div class="hero-actions">
         <button id="heroAdd" class="btn btn-primary" type="button">+ <span data-i18n="addMember">Add family member</span></button>
         <a class="btn btn-soft" href="#ai-studio" data-i18n="tryAi">Try the AI studio</a>
@@ -71,10 +71,29 @@
     <p id="emptyState" class="empty" hidden data-i18n="emptyState">No family members yet. Add your first loved one to begin.</p>
   </section>
 
+  <section id="memories" aria-labelledby="memoryTitle">
+    <div class="section-head">
+      <h2 id="memoryTitle" data-i18n="memoryTitle">Family Memory Timeline</h2>
+      <p class="section-note" data-i18n="memoryNote">After a call, save one small story or note so the next call starts where this one ended. Memories stay in this browser.</p>
+    </div>
+    <form id="memoryForm" class="memory-form" novalidate>
+      <label><span data-i18n="memoryFor">About whom?</span>
+        <select id="memoryMember"></select>
+      </label>
+      <label><span data-i18n="memoryStory">What do you want to remember?</span>
+        <textarea id="memoryText" rows="3" maxlength="500" placeholder="e.g. Amma said her knee is better and the curry-leaf plant has new leaves."></textarea>
+      </label>
+      <p id="memoryError" class="error" role="alert" hidden></p>
+      <button id="saveMemory" class="btn btn-primary" type="submit">💛 <span data-i18n="memorySave">Save memory</span></button>
+    </form>
+    <div id="memoryList" class="memory-list" aria-live="polite"></div>
+    <p id="memoryEmpty" class="empty" hidden data-i18n="memoryEmpty">No memories saved yet. After your next call, write one small thing here.</p>
+  </section>
+
   <section id="ai-studio" aria-labelledby="aiTitle">
     <div class="section-head">
       <h2 id="aiTitle" data-i18n="aiTitle">AI studio</h2>
-      <p class="section-note" data-i18n="aiNote">Works in demo mode without a key. Add your Sarvam API key in Settings for live use of all 11 Sarvam products in 10 Indian languages.</p>
+      <p class="section-note" data-i18n="aiNote">Works in demo mode without a key. Add your Sarvam API key in Settings for live use of the 7 Sarvam products in 10 Indian languages.</p>
     </div>
 
     <div class="studio-grid">
@@ -417,7 +436,7 @@
 <div id="settingsModal" class="modal-backdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <h2 id="settingsTitle" data-i18n="settings">Settings</h2>
-    <p data-i18n="keyHelp">Paste your Sarvam API key to enable all 11 live Sarvam products. It is stored only in this browser (localStorage) and sent only to Sarvam APIs.</p>
+    <p data-i18n="keyHelp">Paste your Sarvam API key to enable the 7 live Sarvam products. It is stored only in this browser (localStorage) and sent only to Sarvam APIs.</p>
     <label>Sarvam API key
       <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk_…">
     </label>
