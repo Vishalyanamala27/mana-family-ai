@@ -299,6 +299,19 @@ no bundler and no runtime dependencies.
 
 ---
 
+## Day 4 improvement: judge-ready README & sharing
+
+On Day 4 the project was made easier to evaluate and share, without
+changing the genuine seven-product claim:
+
+- Screenshots section kept honest: Day 2 A+ Large Text poster and the
+  experience blueprint already in `assets/` are the visuals shown here.
+- The demo flow below now includes the Family Memory Timeline, so a
+  judge can see the full loop: due call → starter → call → save a memory.
+- Open Graph / Twitter card metadata added to `index.html`, so sharing
+  the live link shows the Mana Family AI title, description and poster
+  instead of a blank preview.
+
 ## Two-minute demo flow
 
 1. Open the live demo and point to the due-call banner and streak.
@@ -309,9 +322,24 @@ no bundler and no runtime dependencies.
 6. Record or upload a short voice note and transcribe it with Saaras.
 7. Translate or clean the message for WhatsApp.
 8. Tap **Call** or **WhatsApp** and show the last-called/streak update.
-9. Switch languages to show the 10-Indian-language experience.
+9. Save one small story in the **Family Memory Timeline** (Day 3) so the
+   next call starts where this one ended.
+10. Set the daily call-home reminder at the bottom of the page.
+11. Switch languages to show the 10-Indian-language experience.
 
 ---
+
+## Final day (Dec 29): QA & submission readiness
+
+Final QA pass before the Dec 30, 12:00 AM IST deadline:
+
+- Daily call-home reminder polished: labelled time picker, save **and**
+  clear actions, empty-time validation, `aria-live` status messages and
+  48px tap targets; the time stays in the browser's `localStorage`.
+- Full test suite re-run (9/9) and JavaScript syntax checked.
+- Product claim rechecked and kept honest: exactly **7 Sarvam products**
+  (105B, Saaras, Bulbul, Mayura, Dictate, Document AI, Voice Agents),
+  10 Indian languages, live link and setup steps above.
 
 ## Roadmap
 
@@ -320,10 +348,12 @@ no bundler and no runtime dependencies.
 - [x] Seven Sarvam products in the core experience
 - [x] Day 2 elder-friendly A+ Large Text mode
 - [x] Day 3 Family Memory Timeline (call-outcome notes, newest-first)
+- [x] Day 4 judge-ready README and share-preview metadata
 - [ ] Gentle follow-ups from saved memories
 - [ ] Festival and birthday awareness
 - [ ] Voice-first elder mode: Saaras → Sarvam 105B → Bulbul
-- [ ] Optional reminders and installable PWA experience
+- [x] Final QA: accessible daily call-home reminder (save/clear, browser-local)
+- [ ] Installable PWA experience
 
 ---
 
